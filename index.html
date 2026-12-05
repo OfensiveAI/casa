@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<meta name="referrer" content="no-referrer">
+
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casa: Fashion Trends</title>
@@ -373,7 +373,7 @@ function buildFeed(){feed.innerHTML=order.map((p,k)=>`<section class="slide" dat
 function send(type){if(frame&&frame.contentWindow)frame.contentWindow.postMessage({"x-tiktok-player":true,type},"*")}
 function activate(k){if(k===fidx)return;fidx=k;if(frame){frame.remove();frame=null}
   const s=feed.querySelector(`.slide[data-k="${k}"]`);if(!s)return;const p=order[k];
-  const f=document.createElement("iframe");f.src=PL+p.vid+params;f.allow="autoplay; encrypted-media; picture-in-picture";f.title="TikTok video by @"+p.creator;
+  const f=document.createElement("iframe");f.src=PL+p.vid+params;f.allow="autoplay; encrypted-media; picture-in-picture";f.referrerPolicy="strict-origin-when-cross-origin";f.title="TikTok video by @"+p.creator;
   s.querySelector(".tt").appendChild(f);frame=f}
 window.addEventListener("message",e=>{const m=e.data;if(!m||m["x-tiktok-player"]!==true||!frame||e.source!==frame.contentWindow)return;
   if(m.type==="onPlayerReady"){send(muted?"mute":"unMute");send("play")}

@@ -277,6 +277,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Product"></section>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="products.js"></script>
 <script>
 {
 const RAW=[
@@ -329,8 +330,9 @@ const RAW=[
 ["1732518930819682917","Protein Matcha with Collagen","Four Sigmatic",39,78,0,2491,4.6,314,"Finds","7690654628068789518","sydneywindon",40600,["fe695a275541408799d90e625eb8f250","1a68016696bb49e1878d48b753019ed1","5e6344207ea642f6a5fd7dc4838acec9"]],
 ["1732642517534413716","Garlic Parmesan Protein Seasoning","Proteinized",34.22,34.22,0,1057,4.4,52,"Finds","7696168404641729806","demi_does.it",352700,["952819c4b8b24e0da79cb90e142b5487","7d2000a416404931adab92916a0b09b5","c71459f0f350448488f19196b0215024"]]
 ];
-const IMG=(k,w=600,h=800)=>`https://p16-oec-general-useast5.ttcdn-us.com/${k.includes("/")?k:"tos-useast5-i-omjb5zjo8w-tx/"+k}~tplv-fhlh96nyum-crop-webp:${w}:${h}.webp`;
-const P=RAW.map(([pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs],i)=>({pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs:imgs.map(k=>IMG(k)),big:IMG(imgs[0],900,1200),i}));
+const IMG=(k,w=600,h=800)=>{const key=k.includes("/")?k:"tos-useast5-i-omjb5zjo8w-tx/"+k;const host=key.startsWith("tos-useast5")?"p16-oec-general-useast5.ttcdn-us.com":"p16-oec-general.ttcdn-us.com";return `https://${host}/${key}~tplv-fhlh96nyum-crop-webp:${w}:${h}.webp`};
+const ALL=RAW.concat((window.CASA_MORE||[]).filter(r=>!RAW.some(x=>x[0]===r[0])));
+const P=ALL.map(([pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs],i)=>({pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs:imgs.map(k=>IMG(k)),big:IMG(imgs[0],900,1200),i}));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -348,9 +350,10 @@ const shopUrl=p=>`https://shop.tiktok.com/us/pdp/x/${p.pid}`;
 const vidUrl=p=>`https://www.tiktok.com/@${p.creator}/video/${p.vid}`;
 const im=(src,alt="",lazy=true)=>`<img src="${src}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
 const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>';
-const byViews=[...P].sort((a,b)=>b.views-a.views);
+const byViews=[...P].sort((a,b)=>(b.views-a.views)||(b.sold-a.sold));
+const VID=P.filter(p=>p.vid);
 const FASHION=["Clothing","Bras","Shoes","Hair"];
-const fashion=byViews.filter(p=>FASHION.includes(p.cat));
+const fashion=byViews.filter(p=>p.vid&&FASHION.includes(p.cat));
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900)}
 
 // ---------- home
@@ -368,16 +371,16 @@ renderCats("fashion");
 
 // ---------- product list
 let listCat="All";
-function renderList(){const s=$("#sort").value;let r=P.filter(p=>listCat==="All"||p.cat===listCat);
-  r.sort({v:(a,b)=>b.views-a.views,s:(a,b)=>b.sold-a.sold,lo:(a,b)=>(a.min||1e9)-(b.min||1e9),hi:(a,b)=>b.min-a.min}[s]);
+let listN=60;function renderList(more){if(!more)listN=60;const s=$("#sort").value;let r=P.filter(p=>listCat==="All"||p.cat===listCat);
+  r.sort({v:(a,b)=>(b.views-a.views)||(b.sold-a.sold),s:(a,b)=>b.sold-a.sold,lo:(a,b)=>(a.min||1e9)-(b.min||1e9),hi:(a,b)=>b.min-a.min}[s]);
   $("#lt").textContent={All:"Trending",Clothing:"Ready-to-wear",Bras:"Lingerie",Hair:"Hair & wigs",Shoes:"Shoes",Beauty:"Beauty",Finds:"Viral finds"}[listCat];
-  $("#grid").innerHTML=r.map(p=>`<div class="pc"><button class="im" data-open="${p.i}" aria-label="${esc(p.name)}">${im(p.imgs[0],p.name)}${p.views>=1e6||p.sold>=5e4?'<span class="tag up">Trending</span>':""}</button><button class="hrt${wish.has(p.pid)?" on":""}" data-wish="${p.pid}" aria-label="Save">${heart}</button><div class="t">${esc(p.name)}</div><div class="pz">${price(p)}</div></div>`).join("")}
-$("#sort").onchange=renderList;
+  const total=r.length;r=r.slice(0,listN);$("#lt").dataset.n=total;$("#grid").innerHTML=r.map(p=>`<div class="pc"><button class="im" data-open="${p.i}" aria-label="${esc(p.name)}">${im(p.imgs[0],p.name)}${p.views>=1e6||p.sold>=5e4?'<span class="tag up">Trending</span>':""}</button><button class="hrt${wish.has(p.pid)?" on":""}" data-wish="${p.pid}" aria-label="Save">${heart}</button><div class="t">${esc(p.name)}</div><div class="pz">${price(p)}</div></div>`).join("")+(total>listN?`<button class="btn o up" style="grid-column:1/-1;margin:10px 0 30px" data-more="1">Load more (${total-listN} left)</button>`:"")}
+$("#sort").onchange=()=>renderList();
 
 // ---------- TikTok video feed
 const feed=$("#feed");const PL="https://www.tiktok.com/player/v1/";
 const params="?loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0&embed_from=embed&autoplay=1";
-const order=[...fashion,...byViews.filter(p=>!FASHION.includes(p.cat))];
+const order=[...fashion,...byViews.filter(p=>p.vid&&!FASHION.includes(p.cat))];
 let fidx=-1,frame=null,muted=true,feedBuilt=false;
 function buildFeed(){feed.innerHTML=order.map((p,k)=>`<section class="slide" data-k="${k}">${im(p.imgs[0],"",k>2)}<div class="tt"></div><div class="shade"></div>
   <div class="who">@${esc(p.creator)}<small>${n(p.views)} views on TikTok</small></div>
@@ -426,8 +429,8 @@ function openP(i){const p=P[i];$("#sheet").innerHTML=`<div class="grab"></div><b
   <div class="chips"><span>★ ${p.rating} · ${n(p.reviews)} reviews</span><span>${n(p.sold)} sold</span><span>${n(p.views)} TikTok views</span></div>
   ${SIZES[p.cat]?`<div class="szh"><b class="up">Size</b><button data-go="ship">Shipping & returns</button></div><div class="sz">${SIZES[p.cat].map(z=>`<button data-size="${z}">${z}</button>`).join("")}</div>`:""}
   ${p.min?`<button class="btn up" data-add="${p.pid}" data-sheet="1">Add to bag</button><button class="btn o up" data-add="${p.pid}" data-sheet="1" data-buynow="1">Buy now</button>`:`<button class="btn up" disabled style="opacity:.4">Sold out</button>`}
-  <button class="btn t" data-feed="${p.i}">Watch it on the For You feed</button>
-  <p class="note">Ships from Casa · Free US shipping over $${FREE_SHIP} · 30-day returns. Featured by @${esc(p.creator)}.</p></div>`;pickSize=null;
+  ${p.vid?`<button class="btn t" data-feed="${p.i}">Watch it on the For You feed</button>`:""}
+  <p class="note">Ships from Casa · Free US shipping over $${FREE_SHIP} · 30-day returns.${p.creator?` Featured by @${esc(p.creator)}.`:""}</p></div>`;pickSize=null;
   $("#sheet").classList.add("on");$("#scrim").classList.add("on");$("#sheet").scrollTop=0}
 const closeSheet=()=>{$("#sheet").classList.remove("on");$("#scrim").classList.remove("on")};
 
@@ -439,8 +442,9 @@ function go(where){closeSheet();if(where!=="feed")closeFeed();
   setNav(where);$("#top").style.display=["home","feed","trending"].includes(where)?"":"none"}
 function counts(){bag=bag.filter(b=>{const p=P.find(x=>x.pid===b.pid);return p&&p.min});$("#bagN").textContent=bag.reduce((s,b)=>s+b.q,0)||"";$("#nbadge").textContent=NOTIF.filter((_,k)=>!readN.has(k)).length||""}
 function save(){ls.set("casa3-bag",bag);ls.set("casa3-wish",[...wish]);counts()}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-open],[data-feed],[data-list],[data-seg],[data-wish],[data-add],[data-q],[data-rm],[data-notif],[data-share],[data-soon],[data-checkout],[data-close],[data-size]");if(!t)return;const d=t.dataset;
-  if(d.go)go(d.go);
+document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-open],[data-feed],[data-list],[data-seg],[data-wish],[data-add],[data-q],[data-rm],[data-notif],[data-share],[data-soon],[data-checkout],[data-close],[data-size],[data-more]");if(!t)return;const d=t.dataset;
+  if(d.more){listN+=60;renderList(true)}
+  else if(d.go)go(d.go);
   else if(d.open){openP(+d.open)}
   else if(d.feed){closeSheet();go("feed");openFeed(+d.feed)}
   else if(d.list){listCat=d.list;closeFeed();show("v-list");renderList();setNav("trending");$("#top").style.display=""}

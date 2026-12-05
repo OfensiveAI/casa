@@ -2,177 +2,274 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casa: Fashion Trends</title>
-<meta name="theme-color" content="#f7f5f1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: loud, fast fashion retail — Fashion Nova energy, built from what's selling on TikTok right now.
-   IDEA: a shoppable TikTok feed; every product carries its real TikTok Shop price, units sold and the video that made it viral.
-   PICTURE: real product photography in 3:4 tiles, sold-count stickers, a hero collage of the top sellers.
-   COLOUR and TYPE: black/white with one hot rose accent; Anton display, Inter UI.
-   LAYOUT: promo strip, sticky header, hero, category rail, product grid, product sheet, bag drawer, phone tab bar. */
-:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#0e0d0c);--ink:light-dark(#141312,#efebe4);--mut:light-dark(#77726b,#9d978e);--line:light-dark(#e2ddd5,#2a2724);--card:light-dark(#ece8e1,#1a1816);--acc:light-dark(#141312,#efebe4);--sale:light-dark(#8a2b22,#d77a6d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.d{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+/* VOICE: grown-up fashion retail with a TikTok heartbeat.
+   IDEA: a fashion app whose "For You" is a TikTok feed of the products, every video one tap from checkout.
+   PICTURE: full-bleed product photography and full-screen TikTok videos; glass chrome floating over them.
+   COLOUR and TYPE: white, black, cool greys; Jost, tracked uppercase for navigation and headings.
+   LAYOUT: splash, glass search + pills, hero edit, tile grid, carousels, category banners, video feed, sheets, floating tab bar. */
+:root{--bg:#fff;--ink:#111;--mut:#6f6f73;--line:#e6e6e8;--card:#eeeeef;--glass:rgba(240,240,242,.72);--blue:#2d6cdf;--sale:#c0283c;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Jost,"Futura","Avenir Next",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.up{text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.view{display:none;min-height:100%;padding-bottom:calc(110px + var(--sab))}
+.view.on{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.promo{background:var(--card);color:var(--ink);font-size:12px;font-weight:500;letter-spacing:.04em;overflow:hidden;white-space:nowrap}
-.promo div{display:inline-block;padding:9px 0;animation:mq 60s linear infinite}
-.promo span{margin:0 26px}
-@keyframes mq{to{transform:translateX(-50%)}}
-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:10px;height:64px}
-.logo{font-size:30px;letter-spacing:.32em;font-weight:500;color:inherit;text-decoration:none}
-.srch{flex:1;max-width:460px;margin-left:auto;position:relative}
-.srch input{width:100%;height:44px;border-radius:0;border-width:0 0 1px;background:transparent;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 16px 0 42px}
-.srch svg{position:absolute;left:14px;top:13px;width:18px;height:18px;opacity:.6}
-.ib{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
-.ib:hover{background:var(--card)}.ib svg{width:22px;height:22px}
-.ib b,.tabs b{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--bg);font-size:11px;display:grid;place-items:center;padding:0 4px}
-.ib b:empty,.tabs b:empty{display:none}
-@media(max-width:600px){.srch,.hd .hide-m{display:none}.hd .logo{margin-right:auto}}
+.splash{position:fixed;inset:0;z-index:100;background:#000;color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .5s .2s}
+.splash b{display:block;font-size:64px;font-weight:600;letter-spacing:.22em;margin-right:-.22em;line-height:1}
+.splash span{display:block;margin-top:12px;font-size:15px;letter-spacing:.26em;font-weight:500}
+.splash.gone{opacity:0;pointer-events:none}
 </style>
-<div class="promo" aria-label="Announcements"><div id="mq"></div></div>
-<header><div class="wrap hd">
-  <a href="#" class="logo d" id="home">CASA</a>
-  <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search"></label>
-  <button class="ib hide-m" id="openWish" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><b id="wc"></b></button>
-  <button class="ib" id="openBag" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="bc"></b></button>
-</div></header>
+<div class="splash" id="splash"><div><b>CASA</b><span>FASHION TRENDS</span></div></div>
 
 <style>
-.hero{background:var(--bg);color:var(--ink);overflow:hidden;border-bottom:1px solid var(--line)}
-.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-block:clamp(26px,5vw,60px)}
-.hero h1{font-size:clamp(42px,6.4vw,84px);margin:0;font-weight:400}.hero .ey{font-size:13px;color:var(--mut);margin:0 0 18px}
-.hero p{font-size:17px;max-width:28em;margin:20px 0 28px;color:var(--mut)}
-.cta{display:inline-flex;align-items:center;height:52px;padding:0 34px;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;letter-spacing:.08em;text-decoration:none}
-.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
-.col figure{margin:0;overflow:hidden;aspect-ratio:3/4;background:var(--card)}
-.col figure:nth-child(2){margin-top:48px}
-.col img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:600px){.hg{grid-template-columns:1fr}}
+.top{position:fixed;left:0;right:0;top:0;z-index:30;padding:calc(var(--sat) + 10px) 14px 10px;pointer-events:none;transition:background .25s}
+.top>*{pointer-events:auto}
+.top.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.row1{display:flex;gap:10px;align-items:center}
+.sbar{flex:1;height:52px;border-radius:26px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;color:#333;position:relative}
+.sbar svg{width:22px;height:22px}
+.sbar .cam{position:absolute;right:20px;opacity:.75}
+.bell{position:relative;width:52px;height:52px;border-radius:50%;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:grid;place-items:center}
+.bell svg{width:22px;height:22px}
+.bell i{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--sale);color:#fff;font:600 12px/20px Jost,sans-serif;font-style:normal;text-align:center;padding:0 5px}
+.bell i:empty{display:none}
+.pills{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;height:42px;padding:0 20px;border-radius:21px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:15px;position:relative}
+.pill.on{background:rgba(40,40,42,.78);color:#fff}
+.pill .dot{position:absolute;top:3px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
 </style>
-<section class="hero"><div class="wrap hg">
-  <div>
-    <p class="ey">Casa · The fashion trends edit</p><h1 class="d">What everyone is wearing <i>right now</i></h1>
-    <p>A considered edit of the pieces trending across TikTok: the sets, lingerie, hair and beauty people are actually buying, priced from the source.</p>
-    <a class="cta" href="#shop">Shop the edit</a>
+<header class="top" id="top">
+  <div class="row1">
+    <button class="sbar" id="openSearch" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search<svg class="cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.3"/></svg></button>
+    <button class="bell" id="openNotif" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="nbadge">3</i></button>
   </div>
-  <div class="col" id="heroCol" aria-hidden="true"></div>
-</div></section>
+  <nav class="pills up" id="pills"><button class="pill on" data-go="home">Home</button><button class="pill" data-go="feed">For you<span class="dot"></span></button><button class="pill" data-go="trending">Trending<span class="dot"></span></button></nav>
+</header>
 
 <style>
-.rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 6px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.chip{flex:none;scroll-snap-align:start;height:44px;padding:0 4px;margin-right:18px;border-bottom:1px solid transparent;font-size:14px;font-weight:500;color:var(--mut);white-space:nowrap}
-.chip.on{color:var(--ink);border-color:var(--ink)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 16px}
-.bar h2{font-size:clamp(30px,3.6vw,42px);margin:0}
-.bar select{height:44px;border-radius:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;padding:0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:40px 20px;padding-bottom:72px}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}}
-.ph{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:0;overflow:hidden;background:var(--card)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s,transform .4s}
-.ph img+img{opacity:0}
-@media(hover:hover){.ph:hover img+img{opacity:1}.ph:hover img{transform:scale(1.02)}}
-.stk{position:absolute;left:10px;top:10px;background:var(--bg);color:var(--ink);padding:4px 8px;font-size:11px;font-weight:500;letter-spacing:.04em;z-index:1}
-.stk.hot{background:var(--ink);color:var(--bg)}
-.meta{padding:10px 2px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
-.meta .t{font-size:14px;font-weight:400;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta .s{color:var(--mut);font-size:13px;grid-column:1}
-.pr{font-weight:500;font-size:14px;white-space:nowrap;grid-column:1}
-.pr s{color:var(--mut);font-weight:500;font-size:13px;margin-left:6px}
-.pr em{color:var(--sale);font-style:normal;font-size:13px;margin-left:6px}
-.heart{grid-column:2;grid-row:1/3;width:44px;height:44px;margin:-10px -10px 0 0;display:grid;place-items:center}
-.heart svg{width:19px;height:19px;stroke-width:1.5}.heart.on svg{fill:var(--ink);stroke:var(--ink)}
-.empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--mut)}
-.note{color:var(--mut);font-size:13px;margin:0 0 8px}
+.hero{position:relative;height:min(92vh,880px);overflow:hidden;background:#222;color:#fff}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0,transparent 28%,transparent 55%,rgba(0,0,0,.55))}
+.hero .cap{position:absolute;left:24px;right:24px;bottom:56px;z-index:1}
+.hero h1{font-size:30px;margin:0 0 18px;line-height:1.1}
+.ghost{display:inline-flex;align-items:center;height:52px;padding:0 30px;border:2px solid #fff;border-radius:26px;color:#fff;font-size:16px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tiles{display:grid;grid-template-columns:1fr 1fr}
+.tiles button{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--card)}
+.tiles img{width:100%;height:100%;object-fit:cover;display:block}
+.tiles span{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);padding:6px 10px;font-size:12px}
+.sec{padding:34px 0 6px}
+.sec h2{font-size:22px;font-weight:600;letter-spacing:.03em;margin:0 18px 16px}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 6px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car>*{flex:0 0 42%;scroll-snap-align:start;text-align:left}
+.car.wide>*{flex-basis:46%}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--card)}
+.card b{display:block;font-weight:600;font-size:16px;letter-spacing:.03em;margin-top:10px}
+.card small{display:block;color:var(--mut);font-size:14px;line-height:1.3;margin-top:4px}
+.card .pz{display:block;font-weight:600;font-size:15px;margin-top:4px}
+.pz s{color:var(--mut);font-weight:400;margin-left:6px}.pz em{color:var(--sale);font-style:normal;margin-left:6px}
+.vidcard{position:relative}
+.vidcard .play{position:absolute;left:10px;bottom:68px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.vidcard .play svg{width:14px;height:14px;fill:#fff}
+.banner{margin:18px 18px 0;background:#000;color:#fff;text-align:center;padding:30px 18px;font-size:22px;line-height:1.25;font-weight:600}
+.banner small{display:block;font-size:14px;font-weight:400;letter-spacing:.04em;opacity:.8;margin-top:8px}
+.more{background:#f2f2f3;margin-top:34px;padding:26px 18px 30px}
+.more h3{font-size:22px;margin:0 0 18px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mgrid div{background:#fff;border:1px solid var(--line);text-align:center}
+.mgrid .art{aspect-ratio:1.25;display:grid;place-items:center;font-size:26px;font-weight:600;letter-spacing:.02em}
+.mgrid p{margin:0;padding:16px 10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 </style>
-<main id="shop" class="wrap">
-  <nav class="rail" id="cats" aria-label="Categories"></nav>
-  <div class="bar"><h2 class="d" id="ttl">The edit</h2>
-    <select id="sort" aria-label="Sort"><option value="c">Curated</option><option value="v">Most viewed</option><option value="s">Best sellers</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="r">Top rated</option></select></div>
-  <p class="note">Prices, ratings and units sold are from each product's TikTok Shop listing (Dec 4, 2026). Viral views are from the TikTok video that featured it.</p>
-  <div class="grid" id="grid"></div>
+<main class="view on" id="v-home">
+  <section class="hero"><img id="heroImg" alt=""><div class="cap"><h1 class="up">The trending edit</h1><button class="ghost up" data-go="trending">Shop now</button></div></section>
+  <div class="tiles" id="tiles"></div>
+  <section class="sec"><h2>Watch &amp; shop</h2><div class="car" id="watchCar"></div></section>
+  <section class="sec"><h2>Winter wardrobe staples</h2><div class="car wide" id="staples"></div></section>
+  <section class="sec"><h2>Popular this week</h2><div class="car" id="popular"></div></section>
+  <div class="banner">Prices straight from TikTok Shop<small>Every piece is trending on TikTok right now</small></div>
+  <section class="more"><h3 class="up">More Casa</h3><div class="mgrid">
+    <div><div class="art" style="background:linear-gradient(135deg,#e9e3ff,#ffd9e6,#d9fff0)">Casa Club</div><p>Members-only drops</p></div>
+    <div><div class="art" style="background:#111;color:#fff">For You</div><p>Shop the videos</p></div>
+    <div><div class="art" style="background:#dff3ec">Trending</div><p>Ranked by TikTok</p></div>
+    <div><div class="art" style="background:#f4ead8">Wishlist</div><p>Save your faves</p></div>
+  </div></section>
 </main>
 
 <style>
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
-.scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;z-index:41;background:var(--bg);overflow-y:auto}
-.pd{left:50%;top:50%;width:min(1000px,94vw);max-height:92vh;border-radius:0;transform:translate(-50%,-47%) scale(.98);opacity:0;pointer-events:none;transition:all .22s}
-.pd.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
-.pdg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--card)}
-.gal::-webkit-scrollbar{display:none}
-.gal img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start}
-.dots{display:flex;gap:6px;justify-content:center;padding:10px 0 0}
-.dots button{width:44px;height:44px;display:grid;place-items:center}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots .on i{background:var(--ink)}
-.pdi{padding:28px}
-.pdi .sh{color:var(--mut);font-size:13px;font-weight:600;margin:0 0 6px}
-.pdi h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:28px;margin:0 0 12px;line-height:1.2}
-.bp{font-size:20px;font-weight:500;margin:0 0 14px}.bp s{font-size:16px;color:var(--mut);font-weight:500;margin-left:8px}.bp em{font-style:normal;color:var(--sale);font-size:15px;margin-left:8px}
-.stat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.stat span{border:1px solid var(--line);padding:8px 12px;font-size:12px;font-weight:500;color:var(--mut);white-space:nowrap}
-.big{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:0;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;letter-spacing:.06em;text-decoration:none}
-.big.alt{background:transparent;border:0;color:var(--mut);margin-top:4px;text-decoration:underline;text-underline-offset:4px}
-.big.acc{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-top:10px}
-.lnk{display:block;margin-top:16px;font-weight:500;font-size:14px;color:var(--ink);text-underline-offset:4px}
-.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-@media(max-width:700px){.pd{left:0;right:0;top:auto;bottom:0;width:100%;border-radius:20px 20px 0 0;transform:translateY(100%);opacity:1}.pd.on{transform:none}.pdg{grid-template-columns:1fr}.gal{border-radius:20px 20px 0 0}.gal img{aspect-ratio:1}}
-.dr{top:0;right:0;bottom:0;width:min(420px,100vw);transform:translateX(100%);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
-.dr.on{transform:none}
-.drh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
-.drh h3{font-size:28px;margin:0}
-.drb{flex:1;overflow-y:auto;padding:4px 20px}
-.li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
-.li img{width:72px;aspect-ratio:3/4;object-fit:cover;background:var(--card)}
-.li b{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}.li small{color:var(--mut);font-size:13px}
-.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:22px;margin-top:6px;width:max-content}
-.qty button{width:36px;height:36px}.qty span{min-width:20px;text-align:center;font-weight:700;font-size:14px}
-.rm{color:var(--mut);font-size:13px;text-decoration:underline;min-height:44px;padding:0 4px}
-.drf{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.row{display:flex;justify-content:space-between;font-weight:500;margin-bottom:6px}
-.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:24px;font-weight:600;font-size:14px;opacity:0;transition:all .25s;z-index:60;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.tabs{display:none}
-@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;position:relative}
-.tabs svg{width:22px;height:22px}.tabs b{top:5px;right:auto;left:55%}
-body{padding-bottom:62px}}
-.srow{padding:12px 20px;border-bottom:1px solid var(--line)}
-.srow input{width:100%;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 16px}
-footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--mut);font-size:13px}
-footer .d{font-size:24px;letter-spacing:.32em;color:var(--ink)}
+.disc{padding:calc(var(--sat) + 124px) 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line);position:sticky;top:calc(var(--sat) + 124px);background:#fff;z-index:5}
+.seg button{height:56px;font-size:16px;color:var(--mut);border-bottom:3px solid transparent}
+.seg button.on{color:var(--ink);border-color:var(--blue)}
+.cats{padding:18px;display:grid;gap:14px}
+.cat{display:flex;align-items:center;justify-content:space-between;height:150px;background:linear-gradient(180deg,#f7f7f8 55%,#e8eaf0);overflow:hidden;text-align:left}
+.cat b{padding-left:24px;font-size:20px}
+.cat img{height:100%;width:44%;object-fit:cover;object-position:top}
 </style>
-<footer><div class="wrap"><div class="d">CASA</div><p>Casa: Fashion Trends. A curated edit of what is trending. Products are sold by their TikTok Shop sellers; brand names belong to their owners.</p></div></footer>
+<main class="view" id="v-trending"><div class="disc">
+  <div class="seg up" id="seg"><button class="on" data-seg="fashion">Fashion</button><button data-seg="beauty">Beauty</button><button data-seg="life">Lifestyle</button></div>
+  <div class="cats" id="cats"></div>
+</div></main>
 
+<style>
+.list{padding:calc(var(--sat) + 128px) 14px 0}
+.lhead{display:flex;align-items:center;justify-content:space-between;margin:8px 4px 14px}
+.lhead h2{font-size:20px;margin:0}
+.lhead select{height:40px;border:1px solid var(--line);border-radius:20px;background:#fff;font:500 14px Jost,sans-serif;padding:0 12px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 10px}
+.pc{position:relative;text-align:left}
+.pc .im{position:relative;aspect-ratio:3/4;background:var(--card);overflow:hidden}
+.pc img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .hrt{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.pc .hrt svg{width:18px;height:18px}.pc .hrt.on svg{fill:var(--ink)}
+.pc .tag{position:absolute;left:8px;top:8px;background:#fff;font-size:11px;padding:4px 7px}
+.pc .t{font-size:14px;line-height:1.3;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .pz{margin-top:4px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.car>*{flex-basis:22%}.cat{height:200px}}
+</style>
+<main class="view" id="v-list"><div class="list">
+  <div class="lhead"><h2 class="up" id="lt">Trending</h2><select id="sort" aria-label="Sort"><option value="v">Most viral</option><option value="s">Best sellers</option><option value="lo">Price low–high</option><option value="hi">Price high–low</option></select></div>
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<style>
+.feed{position:fixed;inset:0;z-index:20;background:#000;overflow-y:scroll;scroll-snap-type:y mandatory;display:none;overscroll-behavior:contain}
+.feed.on{display:block}
+.slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+.slide .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.55);transform:scale(1.1)}
+.slide .tt{position:absolute;inset:0;overflow:hidden}
+.slide .tt iframe{position:absolute;left:-15%;top:-4%;width:130%;height:108%;border:0}
+.slide .shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
+.rail{position:absolute;right:12px;bottom:calc(190px + var(--sab));display:flex;flex-direction:column;gap:18px;z-index:3;color:#fff;align-items:center}
+.rail button{display:flex;flex-direction:column;align-items:center;font-size:12px;gap:4px}
+.rail .rb{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center}
+.rail svg{width:24px;height:24px}
+.rail .on svg{fill:#fff}
+.buy{position:absolute;left:12px;right:72px;bottom:calc(104px + var(--sab));z-index:3;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.94);border-radius:16px;padding:8px;color:var(--ink);text-align:left;width:auto}
+.buy img{width:58px;height:72px;object-fit:cover;border-radius:10px;flex:none}
+.buy div{flex:1}
+.buy b{display:block;font-size:14px;line-height:1.2;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.buy small{display:block;font-size:13px;color:var(--mut)}
+.buy .go{flex:none;height:44px;padding:0 16px;border-radius:22px;background:#111;color:#fff;display:grid;place-items:center;font-size:14px}
+.who{position:absolute;left:14px;bottom:calc(190px + var(--sab));z-index:3;color:#fff;font-size:15px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6);max-width:65%}
+.who small{display:block;font-weight:400;font-size:13px;opacity:.9}
+.snd{position:fixed;left:50%;top:calc(var(--sat) + 132px);transform:translateX(-50%);z-index:25;background:rgba(0,0,0,.6);color:#fff;border-radius:20px;padding:10px 18px;font-size:14px;display:none}
+.snd.on{display:block}
+.feed .ld{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;letter-spacing:.2em}
+.ftop .sbar,.ftop .bell,.ftop .pill{background:rgba(30,30,32,.45);color:#fff}
+.ftop .pill.on{background:rgba(255,255,255,.9);color:#111}
+</style>
+<section class="feed" id="feed" aria-label="For you video feed"></section>
+<button class="snd" id="snd">Tap for sound</button>
+
+<style>
+.page{padding:calc(var(--sat) + 18px) 0 0;min-height:100vh;background:#efefef}
+.ph{display:flex;align-items:center;justify-content:center;position:relative;height:64px;background:#fff;border-bottom:1px solid var(--line)}
+.ph h2{margin:0;font-size:20px;text-align:center;line-height:1.2}
+.ph h2 small{display:block;font-size:13px;color:var(--mut);letter-spacing:.04em;text-transform:none;font-weight:400}
+.ph .bk{position:absolute;left:14px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
+.ph .bk svg{width:22px;height:22px}
+.welcome{display:grid;place-items:center;text-align:center;padding:70px 24px}
+.welcome .face{width:96px;height:96px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:34px;font-weight:600;letter-spacing:.1em}
+.welcome h3{margin:26px 0 6px;font-size:20px}
+.welcome p{margin:0 0 28px;color:#333}
+.blk{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;height:56px;background:#2b2b2b;color:#fff;font-size:16px}
+.blk.w{background:#fff;color:#111;border:2px solid #ddd;margin-top:12px}
+.help{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:20px 18px;font-size:18px;border-top:1px solid var(--line)}
+.nt{display:grid;grid-template-columns:110px minmax(0,1fr) 14px;gap:14px;padding:16px 18px;background:#dce6f5;border-bottom:1px solid #c9d4e6;text-align:left;width:100%}
+.nt.read{background:#fff}
+.nt img{width:110px;aspect-ratio:3/4;object-fit:cover}
+.nt b{display:block;font-size:17px;font-weight:600;letter-spacing:.02em}
+.nt small{display:block;color:#555;font-size:15px;line-height:1.4;margin-top:4px}
+.nt em{display:block;color:var(--mut);font-style:normal;font-size:13px;margin-top:8px}
+.nt i{width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:6px}
+.nt.read i{visibility:hidden}
+.sec-h{padding:22px 18px 12px;font-size:20px;font-weight:600}
+.li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.li img{width:90px;aspect-ratio:3/4;object-fit:cover}
+.li b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.li .meta{color:var(--mut);font-size:13px}
+.qty{display:flex;align-items:center;gap:4px;margin-top:8px}
+.qty button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%}
+.qty span{min-width:26px;text-align:center;font-weight:600}
+.rm{color:var(--mut);font-size:13px;text-decoration:underline;margin-left:auto;min-height:36px}
+.tot{background:#fff;padding:18px;margin-top:10px}
+.tot .r{display:flex;justify-content:space-between;font-size:17px;font-weight:600;margin-bottom:6px}
+.tot p{margin:0 0 14px;color:var(--mut);font-size:13px}
+.empty{text-align:center;padding:70px 24px;color:#555}
+.empty h3{color:var(--ink);font-size:20px;margin:0 0 8px}
+.sin{display:flex;gap:10px;align-items:center;background:#fff;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sin input{flex:1;height:48px;border-radius:24px;border:0;background:#f0f0f1;padding:0 18px;font:17px Jost,sans-serif;color:var(--ink)}
+.sin button{font-size:15px;padding:0 6px;min-height:44px}
+</style>
+<main class="view" id="v-page"></main>
+
+<style>
+.tabs{position:fixed;left:50%;bottom:calc(10px + var(--sab));transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 28px));height:76px;border-radius:38px;background:rgba(248,248,250,.86);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 8px 30px rgba(0,0,0,.12),inset 0 0 0 1px rgba(255,255,255,.7);display:grid;grid-template-columns:repeat(5,1fr);padding:6px}
+.tabs button{border-radius:32px;display:grid;place-items:center;position:relative}
+.tabs button.on{background:rgba(0,0,0,.08)}
+.tabs svg{width:30px;height:30px}
+.tabs .logo{width:36px;height:36px;border-radius:50%;background:#111;color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center;line-height:1}
+.tabs i{position:absolute;top:10px;left:56%;min-width:18px;height:18px;border-radius:9px;background:var(--sale);color:#fff;font:600 11px/18px Jost,sans-serif;font-style:normal;text-align:center;padding:0 4px}
+.tabs i:empty{display:none}
+.feedmode .tabs{background:rgba(20,20,22,.6);box-shadow:none}
+.feedmode .tabs svg{stroke:#fff}.feedmode .tabs button.on{background:rgba(255,255,255,.16)}
+</style>
 <nav class="tabs" aria-label="App">
-  <button id="tShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10H3z"/></svg>Shop</button>
-  <button id="tSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</button>
-  <button id="tWish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>Wishlist<b id="wc2"></b></button>
-  <button id="tBag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Bag<b id="bc2"></b></button>
+  <button data-go="home" class="on" aria-label="Home"><span class="logo">c</span></button>
+  <button data-go="trending" aria-label="Discover"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h7M3 15h5M3 21h7"/><circle cx="18" cy="14" r="7"/><path d="M23 19l4.5 4.5"/></svg></button>
+  <button data-go="bag" aria-label="Bag"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 11h18v14H6z"/><path d="M11 11V9a4 4 0 0 1 8 0v2"/></svg><i id="bagN"></i></button>
+  <button data-go="wish" aria-label="Wishlist"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 25s-10-6-11.5-12A6 6 0 0 1 15 8.5 6 6 0 0 1 26.5 13C25 19 15 25 15 25z"/></svg></button>
+  <button data-go="account" aria-label="Account"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="10" r="5"/><path d="M5 26c1-6 5-8 10-8s9 2 10 8z"/></svg></button>
 </nav>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:22px 22px 0 0;max-height:94vh;overflow-y:auto;transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(20px + var(--sab))}
+.sheet.on{transform:none}
+@media(min-width:760px){.sheet{left:50%;width:560px;margin-left:-280px}}
+.grab{width:44px;height:5px;border-radius:3px;background:#ccc;margin:10px auto}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start;background:var(--card)}
+.sx{position:absolute;top:22px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:2;font-size:18px}
+.sb{padding:18px}
+.sb .shop{color:var(--mut);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.sb h3{font-size:22px;font-weight:500;margin:4px 0 8px;line-height:1.25}
+.sb .bp{font-size:20px;font-weight:600;margin:0 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips span{border:1px solid var(--line);padding:6px 10px;font-size:13px;color:#444}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;background:#111;color:#fff;font-size:16px;text-decoration:none}
+.btn.o{background:#fff;color:#111;border:2px solid #111;margin-top:10px}
+.btn.t{background:none;color:#111;height:48px;text-decoration:underline;text-underline-offset:4px}
+.note{color:var(--mut);font-size:13px;margin:12px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(100px + var(--sab));transform:translate(-50%,16px);background:#111;color:#fff;padding:12px 20px;border-radius:24px;font-size:15px;opacity:0;transition:all .25s;z-index:90;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
 <div class="scrim" id="scrim"></div>
-<section class="sheet pd" id="pd" role="dialog" aria-modal="true" aria-label="Product"></section>
-<aside class="sheet dr" id="dr" role="dialog" aria-modal="true" aria-label="Bag"></aside>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Product"></section>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-// TikTok Shop data, pulled Dec 4 2026. [listing id, Casa name, seller, min price, max price, list price, sold, rating, reviews, category, video id, creator, video views, image keys]
 const RAW=[
 ["1732505394506011376","Halter Tank & Capri Leggings Set","TIMEOFF",29.98,45.98,79.98,30165,4.5,1228,"Clothing","7703320714257911054","whatsinlivscart",4600000,["edd9cecf4c6d40cebf85399a57b39406","73ad12274ff540d98d0fe7b8424ad79b","20f6c435f6d048fc8cda3dba9e4a976b","350c2d4fc4a04698bf62f28ac11a4203"]],
 ["1731929843583062039","Criss Cross Yoga Tracksuit Set","MFVIM",51.99,112.99,0,99704,4.5,8774,"Clothing","7695926400812879135","realnancyhernandez",20200,["a05af719347d42f981e3bb59b100f2b5","8421d1dea9314a868115e22cf9b1deab","74ec8dadb40a4f42a59f4f11c8926798"]],
@@ -223,85 +320,120 @@ const RAW=[
 ["1732518930819682917","Protein Matcha with Collagen","Four Sigmatic",39,78,0,2491,4.6,314,"Finds","7690654628068789518","sydneywindon",40600,["fe695a275541408799d90e625eb8f250","1a68016696bb49e1878d48b753019ed1","5e6344207ea642f6a5fd7dc4838acec9"]],
 ["1732642517534413716","Garlic Parmesan Protein Seasoning","Proteinized",34.22,34.22,0,1057,4.4,52,"Finds","7696168404641729806","demi_does.it",352700,["952819c4b8b24e0da79cb90e142b5487","7d2000a416404931adab92916a0b09b5","c71459f0f350448488f19196b0215024"]]
 ];
-const IMG=k=>`https://p16-oec-general-useast5.ttcdn-us.com/${k.includes("/")?k:"tos-useast5-i-omjb5zjo8w-tx/"+k}~tplv-fhlh96nyum-crop-webp:600:800.webp`;
-const P=RAW.map(([pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs],i)=>({pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs:imgs.map(IMG),i}));
-const CATS=[["All","The edit"],["Clothing","Ready-to-wear"],["Bras","Lingerie"],["Shoes","Shoes"],["Hair","Hair"],["Beauty","Beauty"],["Finds","Lifestyle"]];
+const IMG=(k,w=600,h=800)=>`https://p16-oec-general-useast5.ttcdn-us.com/${k.includes("/")?k:"tos-useast5-i-omjb5zjo8w-tx/"+k}~tplv-fhlh96nyum-crop-webp:${w}:${h}.webp`;
+const P=RAW.map(([pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs],i)=>({pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs:imgs.map(k=>IMG(k)),big:IMG(imgs[0],900,1200),i}));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let wish=new Set(ls.get("casa2-wish",[])),bag=ls.get("casa2-bag",[]),cat=ls.get("casa2-cat","All"),sort="c",q="";
+let wish=new Set(ls.get("casa3-wish",[])),bag=ls.get("casa3-bag",[]),readN=new Set(ls.get("casa3-read",[]));
 const n=x=>x>=1e6?(x/1e6).toFixed(x>=1e7?0:1).replace(/\.0$/,"")+"M":x>=1e3?(x/1e3).toFixed(x>=1e4?0:1).replace(/\.0$/,"")+"K":String(x);
 const $$=x=>"$"+x.toFixed(2);
-const off=p=>p.list>p.min&&p.min?Math.round((1-p.min/p.list)*100):0;
-const priceHtml=p=>p.min?`${p.max>p.min?"From ":""}${$$(p.min)}${p.list>p.min?`<s>${$$(p.list)}</s><em>-${off(p)}%</em>`:""}`:"See price on TikTok Shop";
+const price=p=>p.min?`${p.max>p.min?"From ":""}${$$(p.min)}${p.list>p.min?`<s>${$$(p.list)}</s><em>-${Math.round((1-p.min/p.list)*100)}%</em>`:""}`:"See price on TikTok Shop";
 const shopUrl=p=>`https://shop.tiktok.com/us/pdp/x/${p.pid}`;
 const vidUrl=p=>`https://www.tiktok.com/@${p.creator}/video/${p.vid}`;
-const heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>';
-const img=(src,alt,lazy=true)=>`<img src="${src}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
+const im=(src,alt="",lazy=true)=>`<img src="${src}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
+const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>';
+const byViews=[...P].sort((a,b)=>b.views-a.views);
+const FASHION=["Clothing","Bras","Shoes","Hair"];
+const fashion=byViews.filter(p=>FASHION.includes(p.cat));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900)}
 
-$("#mq").innerHTML=Array(2).fill(["The fashion trends edit",`${P.length} pieces trending now`,"Priced from the source","New arrivals as they trend"].map(t=>`<span>${t}</span><span>·</span>`).join("")).join("");
-$("#heroCol").innerHTML=[0,3,12].map(i=>`<figure>${img(P[i].imgs[0],P[i].name,false)}</figure>`).join("");
+// ---------- home
+$("#heroImg").src=P[0].big;$("#heroImg").referrerPolicy="no-referrer";
+$("#tiles").innerHTML=[P[1],P[3]].map(p=>`<button data-open="${p.i}">${im(p.big,p.name)}<span class="up">${esc(p.shop)}</span></button>`).join("");
+const card=p=>`<button class="card" data-open="${p.i}">${im(p.imgs[0],p.name)}<b>${esc(p.name)}</b><span class="pz">${price(p)}</span></button>`;
+$("#watchCar").innerHTML=fashion.slice(0,10).map(p=>`<button class="card vidcard" data-feed="${p.i}">${im(p.imgs[0],p.name)}<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><b>@${esc(p.creator)}</b><small>${n(p.views)} views · ${esc(p.name)}</small></button>`).join("");
+$("#staples").innerHTML=[["The bra edit","Bras"],["Ready-to-wear","Clothing"],["Hair & wigs","Hair"],["Beauty","Beauty"],["Shoes","Shoes"]].map(([t,c])=>{const p=byViews.find(x=>x.cat===c);return `<button class="card" data-list="${c}">${im(p.imgs[0],t)}<b>${t}</b></button>`}).join("");
+$("#popular").innerHTML=[...P].sort((a,b)=>b.sold-a.sold).slice(0,10).map(card).join("");
 
-function renderCats(){$("#cats").innerHTML=CATS.map(([k,l])=>`<button class="chip${k===cat?" on":""}" data-cat="${k}">${l}</button>`).join("")}
-function list(){const r=P.filter(p=>(cat==="All"||p.cat===cat)&&(!q||(p.name+" "+p.shop+" "+p.cat+" "+p.creator).toLowerCase().includes(q)));
-  const ORD=["Clothing","Bras","Shoes","Hair","Beauty","Finds"];const f={c:(a,b)=>ORD.indexOf(a.cat)-ORD.indexOf(b.cat)||b.views-a.views,v:(a,b)=>b.views-a.views,s:(a,b)=>b.sold-a.sold,lo:(a,b)=>(a.min||1e9)-(b.min||1e9),hi:(a,b)=>b.min-a.min,r:(a,b)=>b.rating-a.rating||b.reviews-a.reviews}[sort];
-  return r.sort(f)}
-function card(p){const hot=p.views>=1e6||p.sold>=5e4;return `<article><button class="ph" data-open="${p.i}" aria-label="${esc(p.name)}"><span class="stk${hot?" hot":""}">${hot?"Trending":n(p.sold)+" sold"}</span>${img(p.imgs[0],p.name)}${p.imgs[1]?img(p.imgs[1],""):""}</button>
-  <div class="meta"><div class="t">${esc(p.name)}</div><button class="heart${wish.has(p.pid)?" on":""}" data-wish="${p.pid}" aria-label="Save to wishlist">${heartSvg}</button><div class="s">${esc(p.shop)}</div><div class="pr">${priceHtml(p)}</div></div></article>`}
-function renderGrid(){const r=list();$("#ttl").textContent=q?`Results for “${q}”`:(CATS.find(c=>c[0]===cat)||CATS[0])[0]==="All"?"The edit":CATS.find(c=>c[0]===cat)[1];
-  $("#grid").innerHTML=r.length?r.map(card).join(""):`<div class="empty">Nothing matches yet. Try another brand or category.</div>`}
-function counts(){const c=bag.reduce((s,i)=>s+i.q,0);$("#bc").textContent=$("#bc2").textContent=c||"";$("#wc").textContent=$("#wc2").textContent=wish.size||""}
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1800)}
-const close=()=>["#pd","#dr","#scrim"].forEach(s=>$(s).classList.remove("on"));
-const byPid=pid=>P.find(p=>p.pid===pid);
+// ---------- discover
+const SEG={fashion:[["Trending","All","Clothing",0],["New in","Clothing","Clothing",2],["Lingerie","Bras","Bras",0],["Hair & wigs","Hair","Hair",0],["Shoes","Shoes","Shoes",0]],beauty:[["Beauty","Beauty","Beauty",1],["Fragrance","Beauty","Beauty",6],["Nails","Beauty","Beauty",7]],life:[["Viral finds","Finds","Finds",0],["Home","Finds","Finds",2],["Snacks & wellness","Finds","Finds",10]]};
+const nth=(c,k)=>{const a=P.filter(p=>p.cat===c);return a[Math.min(k,a.length-1)]};
+function renderCats(k){$("#cats").innerHTML=SEG[k].map(([t,c,pc,k2])=>`<button class="cat" data-list="${c}"><b class="up">${t}</b>${im(nth(pc,k2).imgs[0],t)}</button>`).join("")}
+renderCats("fashion");
 
-function openP(i){const p=P[i];
-  $("#pd").innerHTML=`<button class="x" data-close aria-label="Close">✕</button><div class="pdg"><div><div class="gal" id="gal">${p.imgs.map((s,k)=>img(s,p.name+" photo "+(k+1),k>0)).join("")}</div>${p.imgs.length>1?`<div class="dots" id="dots">${p.imgs.map((_,k)=>`<button data-dot="${k}" class="${k?"":"on"}" aria-label="Photo ${k+1}"><i></i></button>`).join("")}</div>`:""}</div>
-  <div class="pdi"><p class="sh">${esc(p.shop)}</p><h3>${esc(p.name)}</h3><p class="bp">${priceHtml(p)}</p>
-  <div class="stat"><span>★ ${p.rating} · ${n(p.reviews)} reviews</span><span>${n(p.sold)} sold</span><span>${n(p.views)} views on TikTok</span></div>
-  <button class="big" data-add="${p.pid}">Add to bag</button>
-  <a class="big acc" href="${shopUrl(p)}" target="_blank" rel="noopener">Buy now on TikTok Shop</a>
-  <button class="big alt" data-wish="${p.pid}">${wish.has(p.pid)?"Saved to wishlist":"Save to wishlist"}</button>
-  <a class="lnk" href="${vidUrl(p)}" target="_blank" rel="noopener">See it styled by @${esc(p.creator)} →</a>
-  <p class="note" style="margin-top:14px">Sizes, colors and shipping are chosen on the seller's TikTok Shop listing.</p></div></div>`;
-  $("#pd").classList.add("on");$("#scrim").classList.add("on");$("#pd").scrollTop=0;
-  const g=$("#gal");g.addEventListener("scroll",()=>{const k=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll("#dots button").forEach((b,j)=>b.classList.toggle("on",j===k))},{passive:true})}
+// ---------- product list
+let listCat="All";
+function renderList(){const s=$("#sort").value;let r=P.filter(p=>listCat==="All"||p.cat===listCat);
+  r.sort({v:(a,b)=>b.views-a.views,s:(a,b)=>b.sold-a.sold,lo:(a,b)=>(a.min||1e9)-(b.min||1e9),hi:(a,b)=>b.min-a.min}[s]);
+  $("#lt").textContent={All:"Trending",Clothing:"Ready-to-wear",Bras:"Lingerie",Hair:"Hair & wigs",Shoes:"Shoes",Beauty:"Beauty",Finds:"Viral finds"}[listCat];
+  $("#grid").innerHTML=r.map(p=>`<div class="pc"><button class="im" data-open="${p.i}" aria-label="${esc(p.name)}">${im(p.imgs[0],p.name)}${p.views>=1e6||p.sold>=5e4?'<span class="tag up">Trending</span>':""}</button><button class="hrt${wish.has(p.pid)?" on":""}" data-wish="${p.pid}" aria-label="Save">${heart}</button><div class="t">${esc(p.name)}</div><div class="pz">${price(p)}</div></div>`).join("")}
+$("#sort").onchange=renderList;
 
-function renderBag(){const items=bag.map(i=>({...i,p:byPid(i.pid)})).filter(i=>i.p);const total=items.reduce((s,i)=>s+i.p.min*i.q,0);
-  $("#dr").innerHTML=`<div class="drh"><h3 class="d">Your bag</h3><button class="ib" data-close aria-label="Close">✕</button></div>
-  <div class="drb">${items.length?items.map((i,k)=>`<div class="li">${img(i.p.imgs[0],i.p.name)}<div><b>${esc(i.p.name)}</b><small>${esc(i.p.shop)} · ${i.p.min?(i.p.max>i.p.min?"from ":"")+$$(i.p.min):"price on TikTok"}</small>
-  <div class="qty"><button data-q="${k}" data-d="-1" aria-label="Less">−</button><span>${i.q}</span><button data-q="${k}" data-d="1" aria-label="More">+</button></div><a class="lnk" style="margin-top:6px;font-size:13px" href="${shopUrl(i.p)}" target="_blank" rel="noopener">Buy on TikTok Shop →</a></div><button class="rm" data-rm="${k}">Remove</button></div>`).join(""):`<div class="empty">Your bag is empty.</div>`}</div>
-  <div class="drf"><div class="row"><span>Estimated total</span><span>${$$(total)}</span></div><p class="note">Based on each item's lowest TikTok Shop price. Final price depends on the size and color you pick.</p>
-  <button class="big" id="checkout" ${items.length?"":"disabled style=\"opacity:.4\""}>Checkout</button></div>`}
-function renderWish(){const items=P.filter(p=>wish.has(p.pid));
-  $("#dr").innerHTML=`<div class="drh"><h3 class="d">Wishlist</h3><button class="ib" data-close aria-label="Close">✕</button></div>
-  <div class="drb">${items.length?items.map(p=>`<div class="li">${img(p.imgs[0],p.name)}<div><b>${esc(p.name)}</b><small>${esc(p.shop)}</small><div class="pr" style="font-size:14px">${priceHtml(p)}</div></div><button class="rm" data-open="${p.i}">View</button></div>`).join(""):`<div class="empty">Tap the heart on anything to save it here.</div>`}</div>`}
-function renderSearch(){$("#dr").innerHTML=`<div class="drh"><h3 class="d">Search</h3><button class="ib" data-close aria-label="Close">✕</button></div><div class="srow"><input id="q2" type="search" placeholder="Bras, wigs, sets, brands" aria-label="Search" value="${esc(q)}"></div><div class="drb" id="sres"></div>`;
-  const run=()=>{const v=$("#q2").value.trim().toLowerCase();$("#sres").innerHTML=(v?P.filter(p=>(p.name+" "+p.shop+" "+p.cat).toLowerCase().includes(v)):[...P].sort((a,b)=>b.views-a.views).slice(0,8)).map(p=>`<div class="li">${img(p.imgs[0],p.name)}<div><b>${esc(p.name)}</b><small>${esc(p.shop)} · ${p.min?$$(p.min):""}</small></div><button class="rm" data-open="${p.i}">View</button></div>`).join("")||'<div class="empty">No matches.</div>'};
-  $("#q2").addEventListener("input",run);run()}
-const openDr=fn=>{$("#pd").classList.remove("on");fn();$("#dr").classList.add("on");$("#scrim").classList.add("on")};
-function save(){ls.set("casa2-bag",bag);ls.set("casa2-wish",[...wish]);counts()}
+// ---------- TikTok video feed
+const feed=$("#feed");const PL="https://www.tiktok.com/player/v1/";
+const params="?loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0&embed_from=embed&autoplay=1";
+const order=[...fashion,...byViews.filter(p=>!FASHION.includes(p.cat))];
+let fidx=-1,frame=null,muted=true,feedBuilt=false;
+function buildFeed(){feed.innerHTML=order.map((p,k)=>`<section class="slide" data-k="${k}">${im(p.imgs[0],"",k>2)}<div class="tt"></div><div class="shade"></div>
+  <div class="who">@${esc(p.creator)}<small>${n(p.views)} views on TikTok</small></div>
+  <div class="rail"><button data-wish="${p.pid}" class="${wish.has(p.pid)?"on":""}"><span class="rb">${heart}</span>Save</button><button data-share="${p.i}"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg></span>Share</button><button data-add="${p.pid}"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>Add</button></div>
+  <button class="buy" data-open="${p.i}">${im(p.imgs[0],p.name,k>2)}<div><b>${esc(p.name)}</b><small>${esc(p.shop)} · ${p.min?$$(p.min):"TikTok Shop"}</small></div><span class="go up">Shop</span></button></section>`).join("");
+  feed.querySelectorAll(".slide>img").forEach(x=>x.className="poster");feedBuilt=true}
+function send(type){if(frame&&frame.contentWindow)frame.contentWindow.postMessage({"x-tiktok-player":true,type},"*")}
+function activate(k){if(k===fidx)return;fidx=k;if(frame){frame.remove();frame=null}
+  const s=feed.querySelector(`.slide[data-k="${k}"]`);if(!s)return;const p=order[k];
+  const f=document.createElement("iframe");f.src=PL+p.vid+params;f.allow="autoplay; encrypted-media; picture-in-picture";f.title="TikTok video by @"+p.creator;
+  s.querySelector(".tt").appendChild(f);frame=f}
+window.addEventListener("message",e=>{const m=e.data;if(!m||m["x-tiktok-player"]!==true||!frame||e.source!==frame.contentWindow)return;
+  if(m.type==="onPlayerReady"){send(muted?"mute":"unMute");send("play")}
+  if(m.type==="onMute"&&m.value&&!muted)send("unMute")});
+let fst;feed.addEventListener("scroll",()=>{clearTimeout(fst);fst=setTimeout(()=>activate(Math.round(feed.scrollTop/feed.clientHeight)),120)},{passive:true});
+$("#snd").onclick=()=>{muted=false;send("unMute");send("play");$("#snd").classList.remove("on")};
+function openFeed(start=0){if(!feedBuilt)buildFeed();feed.classList.add("on");document.body.classList.add("feedmode");$("#top").classList.add("ftop");
+  const k=Math.max(0,order.indexOf(P[start]));feed.scrollTop=k*feed.clientHeight;fidx=-1;activate(k);if(muted)$("#snd").classList.add("on")}
+function closeFeed(){feed.classList.remove("on");document.body.classList.remove("feedmode");$("#top").classList.remove("ftop");if(frame){frame.remove();frame=null}fidx=-1;$("#snd").classList.remove("on")}
 
-document.addEventListener("click",e=>{const t=e.target.closest("[data-cat],[data-open],[data-wish],[data-add],[data-q],[data-rm],[data-dot],[data-close],#checkout");if(!t)return;
-  if(t.dataset.cat){cat=t.dataset.cat;ls.set("casa2-cat",cat);renderCats();renderGrid()}
-  else if(t.dataset.open){openP(+t.dataset.open)}
-  else if(t.dataset.dot){const g=$("#gal");g.scrollTo({left:g.clientWidth*+t.dataset.dot,behavior:"smooth"})}
-  else if(t.dataset.wish){const id=t.dataset.wish;wish.has(id)?wish.delete(id):wish.add(id);save();renderGrid();toast(wish.has(id)?"Saved to wishlist":"Removed from wishlist");if(t.classList.contains("big"))t.textContent=wish.has(id)?"Saved to wishlist":"Save to wishlist"}
-  else if(t.dataset.add){const f=bag.find(i=>i.pid===t.dataset.add);f?f.q++:bag.push({pid:t.dataset.add,q:1});save();toast("Added to bag")}
-  else if(t.dataset.q){const i=bag[+t.dataset.q];i.q+=+t.dataset.d;if(i.q<1)bag.splice(+t.dataset.q,1);save();renderBag()}
-  else if(t.dataset.rm){bag.splice(+t.dataset.rm,1);save();renderBag()}
-  else if(t.id==="checkout"){toast("Casa checkout is coming soon. Use Buy on TikTok Shop for now.")}
-  else if("close" in t.dataset)close()});
-$("#scrim").onclick=close;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close();const g=$("#gal");if(g&&$("#pd").classList.contains("on")&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))g.scrollBy({left:(e.key==="ArrowRight"?1:-1)*g.clientWidth,behavior:"smooth"})});
-$("#openBag").onclick=$("#tBag").onclick=()=>openDr(renderBag);
-$("#openWish").onclick=$("#tWish").onclick=()=>openDr(renderWish);
-$("#tSearch").onclick=()=>openDr(renderSearch);
-$("#tShop").onclick=$("#home").onclick=e=>{e.preventDefault();close();window.scrollTo({top:0,behavior:"smooth"})};
-$("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();renderGrid()});
-$("#sort").onchange=e=>{sort=e.target.value;renderGrid()};
-if(!CATS.some(c=>c[0]===cat))cat="All";
-renderCats();renderGrid();counts();
+// ---------- pages
+const back='<button class="bk" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>';
+const NOTIF=[{t:"New in: the bra edit",d:"Hsia, Luckmeey and Lacsper styles trending on TikTok this week.",p:3,a:"3 hours ago",go:"Bras"},{t:"RE: your holiday look",d:"Matching sets, sculpting bodysuits and boots everyone is filming in.",p:0,a:"1 day ago",go:"Clothing"},{t:"The hair shop",d:"Lace fronts, bundles and the tools behind the viral installs.",p:12,a:"2 days ago",go:"Hair"}];
+function page(name){const v=$("#v-page");let h="";
+  if(name==="notif"){const u=NOTIF.filter((_,k)=>!readN.has(k)).length;h=`<div class="page"><div class="ph">${back}<h2 class="up">Notifications<small>${u} unread</small></h2></div><div class="sec-h">New</div>${NOTIF.map((x,k)=>`<button class="nt${readN.has(k)?" read":""}" data-notif="${k}">${im(P[x.p].imgs[0])}<div><b>${esc(x.t)}</b><small>${esc(x.d)}</small><em>${x.a}</em></div><i></i></button>`).join("")}</div>`}
+  if(name==="account"){h=`<div class="page"><div class="ph"><h2 class="up">My account</h2></div><div class="welcome"><div class="face">C</div><h3 class="up">Come on in</h3><p>View orders and update your details</p><button class="blk up" data-soon="Sign in">Sign in</button><button class="blk w up" data-soon="Accounts">Join</button></div><div class="help">Need help?<span>?</span></div></div>`}
+  if(name==="wish"){const it=P.filter(p=>wish.has(p.pid));h=`<div class="page"><div class="ph"><h2 class="up">Saved items<small>${it.length} item${it.length===1?"":"s"}</small></h2></div>${it.length?it.map(p=>`<div class="li"><button data-open="${p.i}">${im(p.imgs[0],p.name)}</button><div><b>${esc(p.name)}</b><div class="meta">${esc(p.shop)}</div><div class="pz">${price(p)}</div><div class="qty"><button class="btn" style="width:auto;height:40px;padding:0 16px;font-size:14px" data-add="${p.pid}">Move to bag</button><button class="rm" data-wish="${p.pid}">Remove</button></div></div></div>`).join(""):`<div class="empty"><h3 class="up">You have no saved items</h3><p>Tap the heart on anything to save it for later.</p><button class="blk up" data-go="feed" style="margin:20px auto 0">Shop the videos</button></div>`}</div>`}
+  if(name==="bag"){const it=bag.map(b=>({...b,p:P.find(x=>x.pid===b.pid)})).filter(b=>b.p);const tot=it.reduce((s,b)=>s+b.p.min*b.q,0);
+    h=`<div class="page"><div class="ph"><h2 class="up">My bag<small>${it.reduce((s,b)=>s+b.q,0)} items</small></h2></div>${it.length?it.map((b,k)=>`<div class="li"><button data-open="${b.p.i}">${im(b.p.imgs[0],b.p.name)}</button><div><b>${esc(b.p.name)}</b><div class="meta">${esc(b.p.shop)} · ${b.p.min?(b.p.max>b.p.min?"from ":"")+$$(b.p.min):"price on TikTok"}</div><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Less">−</button><span>${b.q}</span><button data-q="${k}" data-d="1" aria-label="More">+</button><button class="rm" data-rm="${k}">Remove</button></div></div></div>`).join("")+`<div class="tot"><div class="r"><span>Subtotal</span><span>${$$(tot)}</span></div><p>Lowest listed price per item. Size, color and shipping are chosen at checkout.</p><button class="btn up" data-checkout>Checkout</button></div>`:`<div class="empty"><h3 class="up">Your bag is empty</h3><p>Items you add to your bag will show up here.</p><button class="blk up" data-go="feed" style="margin:20px auto 0">Shop the videos</button></div>`}</div>`}
+  if(name==="search"){h=`<div class="page" style="background:#fff"><div class="sin"><input id="q" type="search" placeholder="Search Casa" aria-label="Search"><button data-go="home">Cancel</button></div><div id="sres"></div></div>`}
+  v.innerHTML=h;show("v-page");
+  if(name==="search"){const run=()=>{const q=$("#q").value.trim().toLowerCase();const r=q?P.filter(p=>(p.name+" "+p.shop+" "+p.cat).toLowerCase().includes(q)):byViews.slice(0,8);$("#sres").innerHTML=(q?"":'<div class="sec-h">Trending searches</div>')+r.map(p=>`<button class="li" style="width:100%;text-align:left" data-open="${p.i}">${im(p.imgs[0],p.name)}<div><b>${esc(p.name)}</b><div class="meta">${esc(p.shop)}</div><div class="pz">${price(p)}</div></div></button>`).join("")||'<div class="empty">No matches.</div>'};$("#q").addEventListener("input",run);run();setTimeout(()=>$("#q").focus(),100)}}
+
+// ---------- product sheet
+function openP(i){const p=P[i];$("#sheet").innerHTML=`<div class="grab"></div><button class="sx" data-close aria-label="Close">✕</button><div class="gal">${p.imgs.map((s,k)=>im(s,p.name,k>0)).join("")}</div>
+  <div class="sb"><div class="shop">${esc(p.shop)}</div><h3>${esc(p.name)}</h3><p class="bp pz">${price(p)}</p>
+  <div class="chips"><span>★ ${p.rating} · ${n(p.reviews)} reviews</span><span>${n(p.sold)} sold</span><span>${n(p.views)} TikTok views</span></div>
+  <button class="btn up" data-add="${p.pid}">Add to bag</button>
+  <a class="btn o up" href="${shopUrl(p)}" target="_blank" rel="noopener">Buy now on TikTok Shop</a>
+  <button class="btn t" data-feed="${p.i}">Watch it on the For You feed</button>
+  <p class="note">Sold by ${esc(p.shop)} on TikTok Shop. Featured by @${esc(p.creator)}.</p></div>`;
+  $("#sheet").classList.add("on");$("#scrim").classList.add("on");$("#sheet").scrollTop=0}
+const closeSheet=()=>{$("#sheet").classList.remove("on");$("#scrim").classList.remove("on")};
+
+// ---------- navigation
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));window.scrollTo(0,0)}
+function setNav(go){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===go||(go==="feed"&&b.dataset.go==="home")));document.querySelectorAll(".pill").forEach(b=>b.classList.toggle("on",b.dataset.go===go))}
+function go(where){closeSheet();if(where!=="feed")closeFeed();
+  if(where==="home"){show("v-home")} else if(where==="feed"){openFeed()} else if(where==="trending"){show("v-trending")} else page(where);
+  setNav(where);$("#top").style.display=["home","feed","trending"].includes(where)?"":"none"}
+function counts(){$("#bagN").textContent=bag.reduce((s,b)=>s+b.q,0)||"";$("#nbadge").textContent=NOTIF.filter((_,k)=>!readN.has(k)).length||""}
+function save(){ls.set("casa3-bag",bag);ls.set("casa3-wish",[...wish]);counts()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-open],[data-feed],[data-list],[data-seg],[data-wish],[data-add],[data-q],[data-rm],[data-notif],[data-share],[data-soon],[data-checkout],[data-close]");if(!t)return;const d=t.dataset;
+  if(d.go)go(d.go);
+  else if(d.open){openP(+d.open)}
+  else if(d.feed){closeSheet();go("feed");openFeed(+d.feed)}
+  else if(d.list){listCat=d.list;closeFeed();show("v-list");renderList();setNav("trending");$("#top").style.display=""}
+  else if(d.seg){document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b===t));renderCats(d.seg)}
+  else if(d.wish){const id=d.wish;wish.has(id)?wish.delete(id):wish.add(id);save();t.classList.toggle("on",wish.has(id));toast(wish.has(id)?"Saved":"Removed from saved");if($("#v-page").classList.contains("on")&&!t.classList.contains("hrt"))page("wish")}
+  else if(d.add){const f=bag.find(b=>b.pid===d.add);f?f.q++:bag.push({pid:d.add,q:1});save();toast("Added to bag")}
+  else if(d.q){const b=bag[+d.q];b.q+=+d.d;if(b.q<1)bag.splice(+d.q,1);save();page("bag")}
+  else if(d.rm){bag.splice(+d.rm,1);save();page("bag")}
+  else if(d.notif){readN.add(+d.notif);ls.set("casa3-read",[...readN]);counts();const x=NOTIF[+d.notif];listCat=x.go;show("v-list");renderList();setNav("trending");$("#top").style.display=""}
+  else if(d.share){const p=P[+d.share];const u=vidUrl(p);(navigator.share?navigator.share({title:p.name,url:u}):navigator.clipboard.writeText(u).then(()=>toast("Link copied"))).catch(()=>{})}
+  else if(d.soon){toast(d.soon+" is coming soon")}
+  else if("checkout" in d){toast("PayPal checkout is coming soon")}
+  else if("close" in d)closeSheet()});
+$("#scrim").onclick=closeSheet;$("#openSearch").onclick=()=>go("search");$("#openNotif").onclick=()=>go("notif");
+window.addEventListener("scroll",()=>$("#top").classList.toggle("solid",scrollY>60&&!feed.classList.contains("on")),{passive:true});
+counts();setTimeout(()=>$("#splash").classList.add("gone"),900);
 }
 </script>
 </body>

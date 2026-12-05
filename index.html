@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Casa: Fashion Trends</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, fast fashion retail — Fashion Nova energy, built from what's selling on TikTok right now.
+   IDEA: a shoppable TikTok feed; every product carries its real TikTok Shop price, units sold and the video that made it viral.
+   PICTURE: real product photography in 3:4 tiles, sold-count stickers, a hero collage of the top sellers.
+   COLOUR and TYPE: black/white with one hot rose accent; Anton display, Inter UI.
+   LAYOUT: promo strip, sticky header, hero, category rail, product grid, product sheet, bag drawer, phone tab bar. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#0b0b0c,#f6f6f6);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e8e8ea,#26262a);--card:light-dark(#f4f4f5,#17171b);--acc:#ff2d6f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.d{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.promo{background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
+.promo div{display:inline-block;padding:9px 0;animation:mq 30s linear infinite}
+.promo span{margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:10px;height:64px}
+.logo{font-size:34px;letter-spacing:.06em;color:inherit;text-decoration:none}
+.srch{flex:1;max-width:460px;margin-left:auto;position:relative}
+.srch input{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 16px 0 42px}
+.srch svg{position:absolute;left:14px;top:13px;width:18px;height:18px;opacity:.6}
+.ib{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.ib:hover{background:var(--card)}.ib svg{width:22px;height:22px}
+.ib b,.tabs b{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px}
+.ib b:empty,.tabs b:empty{display:none}
+@media(max-width:600px){.srch,.hd .hide-m{display:none}.hd .logo{margin-right:auto}}
+</style>
+<div class="promo" aria-label="Announcements"><div id="mq"></div></div>
+<header><div class="wrap hd">
+  <a href="#" class="logo d" id="home">CASA</a>
+  <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Search bras, wigs, sets, brands" autocomplete="off" aria-label="Search"></label>
+  <button class="ib hide-m" id="openWish" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><b id="wc"></b></button>
+  <button class="ib" id="openBag" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="bc"></b></button>
+</div></header>
+
+<style>
+.hero{background:var(--acc);color:#fff;overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-block:clamp(26px,5vw,60px)}
+.hero h1{font-size:clamp(46px,8vw,100px);margin:0}
+.hero p{font-size:17px;max-width:30em;margin:16px 0 22px}
+.cta{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:26px;background:#0b0b0c;color:#fff;font-weight:700;text-decoration:none}
+.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.col figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:rgba(255,255,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.col figure:nth-child(2){margin-top:28px}
+.col img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:600px){.hg{grid-template-columns:1fr}}
+</style>
+<section class="hero"><div class="wrap hg">
+  <div>
+    <h1 class="d">Fashion trends, straight from TikTok</h1>
+    <p>The bras, sets, wigs and beauty TikTok can't stop buying, with real prices and the videos that made them blow up.</p>
+    <a class="cta" href="#shop">Shop what's viral</a>
+  </div>
+  <div class="col" id="heroCol" aria-hidden="true"></div>
+</div></section>
+
+<style>
+.rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;height:40px;padding:0 18px;border-radius:20px;border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 16px}
+.bar h2{font-size:clamp(32px,4vw,46px);margin:0}
+.bar select{height:40px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px 18px;padding-bottom:64px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}}
+.ph{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--card)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s,transform .4s}
+.ph img+img{opacity:0}
+@media(hover:hover){.ph:hover img+img{opacity:1}.ph:hover img{transform:scale(1.02)}}
+.stk{position:absolute;left:8px;top:8px;background:#fff;color:#0b0b0c;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:800;z-index:1}
+.stk.hot{background:var(--acc);color:#fff}
+.meta{padding:10px 2px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+.meta .t{font-size:14px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta .s{color:var(--mut);font-size:13px;grid-column:1}
+.pr{font-weight:800;font-size:15px;white-space:nowrap;grid-column:1}
+.pr s{color:var(--mut);font-weight:500;font-size:13px;margin-left:6px}
+.pr em{color:var(--acc);font-style:normal;font-size:13px;margin-left:6px}
+.heart{grid-column:2;grid-row:1/3;width:44px;height:44px;margin:-10px -10px 0 0;display:grid;place-items:center}
+.heart svg{width:20px;height:20px}.heart.on svg{fill:var(--acc);stroke:var(--acc)}
+.empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--mut)}
+.note{color:var(--mut);font-size:13px;margin:0 0 8px}
+</style>
+<main id="shop" class="wrap">
+  <nav class="rail" id="cats" aria-label="Categories"></nav>
+  <div class="bar"><h2 class="d" id="ttl">Trending now</h2>
+    <select id="sort" aria-label="Sort"><option value="v">Most viral</option><option value="s">Best sellers</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="r">Top rated</option></select></div>
+  <p class="note">Prices, ratings and units sold are from each product's TikTok Shop listing (Dec 4, 2026). Viral views are from the TikTok video that featured it.</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;background:var(--bg);overflow-y:auto}
+.pd{left:50%;top:50%;width:min(980px,94vw);max-height:92vh;border-radius:20px;transform:translate(-50%,-47%) scale(.98);opacity:0;pointer-events:none;transition:all .22s}
+.pd.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.pdg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--card);border-radius:20px 0 0 20px}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start}
+.dots{display:flex;gap:6px;justify-content:center;padding:10px 0 0}
+.dots button{width:44px;height:44px;display:grid;place-items:center}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots .on i{background:var(--ink)}
+.pdi{padding:28px}
+.pdi .sh{color:var(--mut);font-size:13px;font-weight:600;margin:0 0 6px}
+.pdi h3{font-size:21px;margin:0 0 10px;line-height:1.3}
+.bp{font-size:26px;font-weight:800;margin:0 0 14px}.bp s{font-size:16px;color:var(--mut);font-weight:500;margin-left:8px}.bp em{font-style:normal;color:var(--acc);font-size:15px;margin-left:8px}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.stat span{background:var(--card);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.big{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:27px;background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;text-decoration:none}
+.big.alt{background:transparent;border:1.5px solid var(--ink);color:var(--ink);margin-top:10px}
+.big.acc{background:var(--acc);color:#fff;margin-top:10px}
+.lnk{display:block;margin-top:16px;font-weight:600;color:var(--acc)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+@media(max-width:700px){.pd{left:0;right:0;top:auto;bottom:0;width:100%;border-radius:20px 20px 0 0;transform:translateY(100%);opacity:1}.pd.on{transform:none}.pdg{grid-template-columns:1fr}.gal{border-radius:20px 20px 0 0}.gal img{aspect-ratio:1}}
+.dr{top:0;right:0;bottom:0;width:min(420px,100vw);transform:translateX(100%);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.dr.on{transform:none}
+.drh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.drh h3{font-size:30px;margin:0}
+.drb{flex:1;overflow-y:auto;padding:4px 20px}
+.li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.li img{width:72px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--card)}
+.li b{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}.li small{color:var(--mut);font-size:13px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:22px;margin-top:6px;width:max-content}
+.qty button{width:36px;height:36px}.qty span{min-width:20px;text-align:center;font-weight:700;font-size:14px}
+.rm{color:var(--mut);font-size:13px;text-decoration:underline;min-height:44px;padding:0 4px}
+.drf{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:24px;font-weight:600;font-size:14px;opacity:0;transition:all .25s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.tabs{display:none}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;position:relative}
+.tabs svg{width:22px;height:22px}.tabs b{top:5px;right:auto;left:55%}
+body{padding-bottom:62px}}
+.srow{padding:12px 20px;border-bottom:1px solid var(--line)}
+.srow input{width:100%;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 16px}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--mut);font-size:13px}
+footer .d{font-size:28px;color:var(--ink)}
+</style>
+<footer><div class="wrap"><div class="d">CASA</div><p>Casa: Fashion Trends. Viral fashion and finds from TikTok. Products are sold by their TikTok Shop sellers; brand names belong to their owners.</p></div></footer>
+
+<nav class="tabs" aria-label="App">
+  <button id="tShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10H3z"/></svg>Shop</button>
+  <button id="tSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</button>
+  <button id="tWish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>Wishlist<b id="wc2"></b></button>
+  <button id="tBag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Bag<b id="bc2"></b></button>
+</nav>
+<div class="scrim" id="scrim"></div>
+<section class="sheet pd" id="pd" role="dialog" aria-modal="true" aria-label="Product"></section>
+<aside class="sheet dr" id="dr" role="dialog" aria-modal="true" aria-label="Bag"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// TikTok Shop data, pulled Dec 4 2026. [listing id, Casa name, seller, min price, max price, list price, sold, rating, reviews, category, video id, creator, video views, image keys]
+const RAW=[
+["1732505394506011376","Halter Tank & Capri Leggings Set","TIMEOFF",29.98,45.98,79.98,30165,4.5,1228,"Clothing","7703320714257911054","whatsinlivscart",4600000,["edd9cecf4c6d40cebf85399a57b39406","73ad12274ff540d98d0fe7b8424ad79b","20f6c435f6d048fc8cda3dba9e4a976b","350c2d4fc4a04698bf62f28ac11a4203"]],
+["1731929843583062039","Criss Cross Yoga Tracksuit Set","MFVIM",51.99,112.99,0,99704,4.5,8774,"Clothing","7695926400812879135","realnancyhernandez",20200,["a05af719347d42f981e3bb59b100f2b5","8421d1dea9314a868115e22cf9b1deab","74ec8dadb40a4f42a59f4f11c8926798"]],
+["1729575252730679793","Seamless Long Sleeve Bodysuit","FeelinGirl",33.99,38.99,39.99,67802,4.3,5470,"Clothing","7692207193717837086","lydia.hollis",35800,["9f5e2a1f3d7743b4a848faf8c8723f9d","6e05c8167b554c3395d7dd63bcd00b2d","3d8d491662494dd8b9c059f50ede3e4e"]],
+["1730931316408357062","Bella Strapless Minimizer Bandeau Bra","HSIA",46.79,46.79,59.79,159325,4.5,10097,"Bras","7686971722096037133","germany_vox",201600,["31e5252fb6184ebfb27d34892c7a293d","353752544d824bcf8eca23f25eafd70d","d3af6842590e4eaa867f9908b9a099af"]],
+["1732056565845103061","Drawstring Push-Up Bra, Wireless Lace-Up","LUCKMEEY",23.99,80,65,78415,3.9,7539,"Bras","7699306588938554638","heymoesha",35500,["1067fc76a372437f9365aab70c55955c","85bcdeca79b6419a8c01a555e01cc3e5","78399fa39d1a4e4e865d56e5397b5895"]],
+["1731579665674768582","Joan Comfortzone Plus-Size Minimizer Bra","HSIA",36.99,37.99,0,19557,4.5,1521,"Bras","7704440332192173342","tiktok_shop_christie",5281,["2e2a91f6e064483484d595d03cd31216","79c6bffac1e54935b7f0ec3581e5baee","48015fb261e44881a1162b5b54af3f68"]],
+["1732481569128157432","Love Leopard Plus-Size Lace Bra","Lacsper",49.99,49.99,0,14148,4.4,2080,"Bras","7687337339860929805","havanasmommyshops",80900,["5e7dedd80103408da5a2b5da19b30ed9","1133e6a51ad349f486adb5838876a2a3","ec89bb87bfac4cb5a611e383a7029c75"]],
+["1732236335218462918","Petalia Plus-Size Lace Balconette Bra","HSIA",32.49,34.99,0,3843,4.5,454,"Bras","7704828349188754701","germany_vox",7942,["8ef297c9a30947a397fc0f1e7d1d79f3","540689626d3d46a5be54b5b99349b624","ff9c38517a474e6c873102d8be547c6d"]],
+["1731988027536871622","Renna Sheer Mesh Lace Underwire Bra","HSIA",29.99,34.99,0,3748,4.5,366,"Bras","7704540159794040095","tiktok_shop_christie",14100,["0c0e92b916d24c0b9e05086c2f78b98c","a5367548607e44df9b2c9e9e9be310d7","ab4179cff811424cbfa969daca7fdde3"]],
+["1732572929996394694","Flowline Sheer Mesh Longline Bra","HSIA",49.99,49.99,0,2267,4.5,157,"Bras","7701860986306694430","tiktok_shop_christie",19300,["345cdd4085e94fff9d3b870338f6ba50","70433263debf48efb35d098148c67c7b","633f8df2254742b283b24fe8cf802aea"]],
+["1731581883000394296","Suede Fuzzy Ankle Boots","Project Cloud",142.99,142.99,0,9497,4.7,1427,"Shoes","7701784613911399694","followkristenfriend",21600,["ae66a3ca96c74fe8998bc563f04e5767","dfc1944dbfd646e48507e004bffa4fa2","b7ca8785de254ffeb21c2a5e99a2518d"]],
+["1732577692706640557","Samba Jane 'Crystal Sky' Suede Sneakers","adidas Originals",214.49,214.49,0,43,4.8,1,"Shoes","7694108895693802765","followkristenfriend",69200,["0f5d298a7d7f45bf8018b10f137a2d06"]],
+["1730513055799480520","613 Blonde 13x6 Lace Front Wig","GK Hair",119.9,609.7,271.7,11450,4.4,1087,"Hair","7699885214788488461","yaniyahhh",51200,["190b8d8885d448999254b268881e48a6","6a74182b22fd40009b42ed8228fe9057","7b3d9145e5cc426fba187098815df925"]],
+["1729758794378154230","13x6 Lace Frontal Wig, 26 in","Cynosure Hair",145.07,333.5,197.54,519,4.7,111,"Hair","7676337281157909773","youfoundsleeze",333200,["4dae17a30e25458b92402e56d792c664","80091e015e444e618b443a5466da5fd9","5dc64b952a2d455299dac55aaf1c079f"]],
+["1730853361590047051","Reddish Brown Fluffy Afro Curly Lace Wig","UNice",161.2,329.8,322.4,41546,4.4,8275,"Hair","7704913383748898061","therealmrs_jjackson5",15300,["c1b066ce1ec84401837761abba56f7c5","05bef2a82ff9492a98a40c0fc2ddcc20","3d1bfa54bfd749699357a8c7b60db28f"]],
+["1731390209477349651","Raw Virgin Hair Bundles, 10–32 in","Charmanty",25.99,645.86,215.54,2474,4.5,347,"Hair","7689941084843167007","taywaltari",193000,["8edb6062061d45c6995587f272aa2c91","86065fd05be54b22bf74d0e7f0918635","85dcd4035fe9480f97f5738ce1d8f4ae"]],
+["1732274245749281742","Feather Crochet Boho Braids","LUVME",63.57,357.25,350.66,4373,4.4,725,"Hair","7695777414445681951","erynscurlss",63900,["f1e13b6688504365acbdc9bd06d4317a","42f0c5ef29cd44a7b20886a6754f7992","32a71272cc844046ba5ed4823cfacfc7"]],
+["1732501793494503902","Airflow Mini 2-in-1 Straightener & Curler","TYMO",64.99,79.99,90.99,13651,4.6,786,"Hair","7703941925698620702","teacher_turns_trendy",5761,["3ff6251062b248ad9f6f17dc036c718c","abf1bca77c7b4a9091cee1281989085c","a8773295fec241ddb18257131ca19aac"]],
+["1731442633283572207","Good Behavior Flyaway Taming Wand","IGK",31.2,31.2,0,68811,4.4,4175,"Hair","7688848549219454222","courtneycutaia",330000,["8e83a8aa772e47e7b858b99a7d3d0368","eeaff065f2f641dab342acf4033bd606","1e0fa897b977419fba7c76cd41e56632"]],
+["1731038488255632078","Boar Bristle Round Brush","HALOVIDA",31.07,50.57,50.7,24149,4.2,1897,"Hair","7688848549219454222","courtneycutaia",330000,["6870c92a119b4281ac11800aa6a8ff5e","9eb0177ebef646f18440a76a437b385e","9b253d236b2d4ba7bc1007a4418bc3ce"]],
+["1731462874162106453","20-Piece Boho Hair Ties Set","Buddy Bows",13.11,13.11,0,15086,4.8,628,"Hair","7688848549219454222","courtneycutaia",330000,["3d2ded1e4ef54206988141756377f89c","472ee0fd702c430483496a8a8894c3ee","88903ca298f94ecd8f1bcfebe5cb37cf"]],
+["1732022083561689709","Magic Filler Root Touch-Up Powder","L'Oréal Paris",20.79,20.79,0,5787,4.4,582,"Hair","7701123786711551245","lifeaskristinab",30000000,["eb84065c1a0843bb9c35f061157e7b29","5944105111a6414797156d1ee72a8aec","fe462b3e314246ab9ce94afa308f5d6d"]],
+["1732621368377970923","Tangle-Free Silky Hair Set","medicube",58.5,58.5,0,9380,4.6,1136,"Hair","7684032883605982477","weeniefindsit",435400,["1d6d19f803af4c268628376e52cb9ffb","e2574483122a4f0cad5f1fbc40e580bf","1c6f93ddfa7a47e6a9799ef79badb254"]],
+["1732153368572891354","Miracle Drops Growth System Set","Kaleidoscope",55,55,0,260,4.8,66,"Hair","7688152154204278047","bigbossvette",132600,["b83f5c4ba99b479490075b0b1238817c"]],
+["1732729875197497635","Gold Drip Primer & Setting Spray Duo","e.l.f. Cosmetics",28.6,28.6,0,5702,4.6,550,"Beauty","7698167791341358366","changingfaces87",408900,["8c0ba9d80d27433c8a418c7466677abe","a62b9b4ac71f49748257b8ee8b7b44ac","fa990c3ff5e54fcebfc5160b35b974a6"]],
+["1729716038966481710","Butta Drop Body Cream + Body Milk","Fenty Skin",77,106.6,0,74952,4.7,8394,"Beauty","7693317811720015117","scarlet.rivass",113300,["015c73d3c54643edbba0e5634801a670","bb27bacdb7ab4b939998570d82e3a391","f688b22508f5426885d8f9443b68e23f"]],
+["1732542668057187043","PDRN Tinted Moisturizer","mixsoon",19.8,19.8,22,9310,4.7,939,"Beauty","7687757132329962765","giannamjoyce",88500,["1cd7c95d445c4e198a25b80dc40d4b3c","24c8c5e3f2034f6db75ff79e08f0118a","dcf63ab28f3045b38e4a940dcfa22129"]],
+["1731812536154821248","Vanilla Verve Everything Shower Set","CYKLAR",70.2,70.2,79.3,2605,4.5,190,"Beauty","7693317811720015117","scarlet.rivass",113300,["9788ebc4a4c24202882653bfd4d7df61","5e4f9b35f8ed47e9bd978cb2eab9702e","aeac28e762e943feb8de32bfe7db6255"]],
+["1732445547261039232","Vanilla Verve Illuminating Body Oil","CYKLAR",49.4,49.4,0,1224,4.5,117,"Beauty","7693317811720015117","scarlet.rivass",113300,["545f5a2607a646648a2d05be77fc0e91","390a683096ce4b889c4de84289314667","17ad5b35c51c4ad0931ad2fe7495e24f"]],
+["1731757385252508406","Only Human Eau de Parfum","NOYZ",46.5,93.5,0,3793,4.6,436,"Beauty","7693317811720015117","scarlet.rivass",113300,["cecd34d5fa4c4dc59e22e1cc5f9eeed3","3111a01f68ae4d8f8295ce1f18797234","2f79a654025447cd9dbf73cb373b4749"]],
+["1732148493155602592","Lynked Forever Pour Femme Eau de Parfum","Afnan",49.5,49.5,60,2124,4.7,398,"Beauty","7713664099770453261","est__2018",10300,["215aa9f8252e1e0e4e93855dddcbbff2","b1208c54b570468c9cac109f199f278d","d479f88d2a2b4aab8380eeef82e48090"]],
+["1732421392350024337","Cat Eye French Tip Press-On Nails","Beetles",28.99,34.18,35.99,793,4.6,87,"Beauty","7688502284908662046","aliyahmuse",127900,["fcf7a26cc1bb4b75bd0e925c1ba65422","b13e12ca70be4b589be2c1cd8d2a48c1","d524b2fd39744e2c80e43c6fa8798ed1"]],
+["1732443984398553517","Honey Petal 3D Press-On Nails","NailVesta",0,0,52.67,183,4.9,37,"Beauty","7700605819376749838","itsriyma",81100,["41d000b21451462ab5b300a2b77a0145","87c2ff742f09482fbd5ae91dd867cfae","21f89fd809b642b28fb9ad19b4f1e74a"]],
+["1730280020096487747","45mm Chrome Dance Pole, Adjustable","Yaheetech",168.99,199.99,279.99,15644,4.6,1524,"Finds","7712372009669266702","tawasassi",2000000,["6106a88ddb714836bf85a6fbafe23b6f","f3687d5fdcfc4ae29b0b16cb93ca871c","e51a1f9a02454160863c49567c78c1b0"]],
+["1731830366103966492","66 ft 600-LED Icicle Lights","Echosari",40.23,51.73,0,7025,4.4,462,"Finds","7696594884521659661","gabrieladee",1800000,["24ca00c01f9f4640ac1107d6afdbbca6","7f7d77e88bf54413bfaeaa4829b500d7","70f6226a737d4e848e1da60091e7e6f2"]],
+["1732476000949670236","F25 GT 2.0 Wet & Dry Cordless Mop Vacuum","Roborock",220.99,220.99,415.99,8879,4.6,563,"Finds","7712317616622144781","lafamiliagomes",898500,["3657bf8041a148b7814a79a98f372c56","3f4268cd3982429ea644b636c9fb8381","18096d60e6fe4239a4274921a2d76e3e"]],
+["1732759859985879153","Wireless Lavalier Mics, 2-Pack","Bluella",19.99,19.99,0,1203,4.3,115,"Finds","7708087506624990494","karon4real_",124400,["e4d7ac45e38f4d7498f3544899353f57","5924ca8d16424d8b947bea1247e40a0e","c99ec8b382394e71b4b36c1ad2514a37"]],
+["1729439601734750225","4G LTE Solar Trail Camera 2K","Rayking",99.99,514.8,0,26318,4.0,1631,"Finds","7676632060458536222","gloriaruelas7",119600,["098ca8739ebb4feba3664469f9318a41","c6f16333504f4307a65b808bdf574282","186b90198dc340c7af45bda4f347b08e"]],
+["1729892662568718842","Aesthetic Pencil & Stationery Set","Four Candies",22.99,36.99,30.9,15809,4.7,2251,"Finds","7671429915782204685","stephaniiee.liz",215100,["7273eb44a4fb49c5aada97d891038baf","0fdf7b3dbe0546b586f9c9d9b23f509e","c943d6ee385b4eaeacf05d0bb977f076"]],
+["1732876967561892673","SKULLPANDA Plush Pendant Blind Box","POP MART",311.9,1208.99,0,683,4.9,21,"Finds","7714105359492795678","_.pixiq._",14900,["d2ee14e50b2e4b488aea83b7cbd7c307","ae14fa2ad93e4bb6a53bacc49262742d","d381799e70b84392b2c107f7d9636179"]],
+["1731927351036186705","Dog Christmas Pajamas, S–4XL","Spark Paws",28.99,34.99,0,531,4.8,78,"Finds","7705110428392754446","blue_baeby",6849,["144276a76a614df4a43a3bf21b0e052e","d42c5f438e6c48d79510a932afb1c7e3","72a7c34a995e4b759d99ab65a5ecbcef"]],
+["1731655701835846331","No-Rinse Pet Grooming Glove Wipes","Furry Haha",23.74,89,46.73,1064,4.6,128,"Finds","7684902443569728782","ratchy.d.pit",80500,["7949c0f6a085487fb9ce154c05ef924b","015d32e1d1614c66a58ecb5cf0beea33","88aa22c9711d490bb6375a8e966a6049"]],
+["1731932365058511471","Colorless Pain Relief Roll-On, 3 oz","Biofreeze",19.99,53.97,0,8528,4.7,1271,"Finds","7692070962854137101","angela.puckett6",67000,["51707cfd562446b6ab5872b1ca27d5ac","fa9ec5df2d5e45c5aaed9bc7f612f5a1","ffdbf511d50a45ce876f501e0f8c5a11"]],
+["1729422228922143703","Protein Brownies Variety Pack","Prime Bites",51.99,51.99,0,457288,4.3,37516,"Finds","7690020807065570574","rissy_roo_",88700,["724a60d7447f4f52ba0f39fbd229ab63","9f38f408ecd649a7b049957156fd96fc","a52398f6832e42d3ad4a4263fcd56e8d"]],
+["1730273565378515078","GHOST Energy Drink, 16 oz Cans","GHOST",38.98,38.98,0,116372,4.7,6585,"Finds","7699851460602760461","justinsolice",22200,["3abbbd328819427998f254d63818cc70","c4b7591035414bd6b7484163bdbf4240","a9101c8ecbe8485b9ab8b3f48c8dd65c"]],
+["1729615847025840922","Pozole Seasoning Bombs, 2-Pack","EZ Bombs",19.99,19.99,0,125999,4.6,6554,"Finds","7698048657584704782","rochellejas7",34100,["b16da5c57d3a4211beb5c52b5e0d2e6c","f4a216c597af4227b7121bf62ebd8c41","04756d16a4a640edae92e437a476acc7"]],
+["1732518930819682917","Protein Matcha with Collagen","Four Sigmatic",39,78,0,2491,4.6,314,"Finds","7690654628068789518","sydneywindon",40600,["fe695a275541408799d90e625eb8f250","1a68016696bb49e1878d48b753019ed1","5e6344207ea642f6a5fd7dc4838acec9"]],
+["1732642517534413716","Garlic Parmesan Protein Seasoning","Proteinized",34.22,34.22,0,1057,4.4,52,"Finds","7696168404641729806","demi_does.it",352700,["952819c4b8b24e0da79cb90e142b5487","7d2000a416404931adab92916a0b09b5","c71459f0f350448488f19196b0215024"]]
+];
+const IMG=k=>`https://p16-oec-general-useast5.ttcdn-us.com/${k.includes("/")?k:"tos-useast5-i-omjb5zjo8w-tx/"+k}~tplv-fhlh96nyum-crop-webp:600:800.webp`;
+const P=RAW.map(([pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs],i)=>({pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs:imgs.map(IMG),i}));
+const CATS=[["All","All viral"],["Clothing","Clothing"],["Bras","Bras & intimates"],["Shoes","Shoes"],["Hair","Hair & wigs"],["Beauty","Beauty"],["Finds","Viral finds"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let wish=new Set(ls.get("casa2-wish",[])),bag=ls.get("casa2-bag",[]),cat=ls.get("casa2-cat","All"),sort="v",q="";
+const n=x=>x>=1e6?(x/1e6).toFixed(x>=1e7?0:1).replace(/\.0$/,"")+"M":x>=1e3?(x/1e3).toFixed(x>=1e4?0:1).replace(/\.0$/,"")+"K":String(x);
+const $$=x=>"$"+x.toFixed(2);
+const off=p=>p.list>p.min&&p.min?Math.round((1-p.min/p.list)*100):0;
+const priceHtml=p=>p.min?`${p.max>p.min?"From ":""}${$$(p.min)}${p.list>p.min?`<s>${$$(p.list)}</s><em>-${off(p)}%</em>`:""}`:"See price on TikTok Shop";
+const shopUrl=p=>`https://shop.tiktok.com/us/pdp/x/${p.pid}`;
+const vidUrl=p=>`https://www.tiktok.com/@${p.creator}/video/${p.vid}`;
+const heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>';
+const img=(src,alt,lazy=true)=>`<img src="${src}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
+
+$("#mq").innerHTML=Array(2).fill(["Viral on TikTok, now on Casa",`${P.length} trending products`,"Real TikTok Shop prices","New drops as they trend"].map(t=>`<span>${t}</span><span>✦</span>`).join("")).join("");
+$("#heroCol").innerHTML=[0,3,12].map(i=>`<figure>${img(P[i].imgs[0],P[i].name,false)}</figure>`).join("");
+
+function renderCats(){$("#cats").innerHTML=CATS.map(([k,l])=>`<button class="chip${k===cat?" on":""}" data-cat="${k}">${l}</button>`).join("")}
+function list(){const r=P.filter(p=>(cat==="All"||p.cat===cat)&&(!q||(p.name+" "+p.shop+" "+p.cat+" "+p.creator).toLowerCase().includes(q)));
+  const f={v:(a,b)=>b.views-a.views,s:(a,b)=>b.sold-a.sold,lo:(a,b)=>(a.min||1e9)-(b.min||1e9),hi:(a,b)=>b.min-a.min,r:(a,b)=>b.rating-a.rating||b.reviews-a.reviews}[sort];
+  return r.sort(f)}
+function card(p){const hot=p.views>=1e6;return `<article><button class="ph" data-open="${p.i}" aria-label="${esc(p.name)}"><span class="stk${hot?" hot":""}">${hot?"▶ "+n(p.views)+" views":n(p.sold)+" sold"}</span>${img(p.imgs[0],p.name)}${p.imgs[1]?img(p.imgs[1],""):""}</button>
+  <div class="meta"><div class="t">${esc(p.name)}</div><button class="heart${wish.has(p.pid)?" on":""}" data-wish="${p.pid}" aria-label="Save to wishlist">${heartSvg}</button><div class="s">${esc(p.shop)} · ★ ${p.rating}</div><div class="pr">${priceHtml(p)}</div></div></article>`}
+function renderGrid(){const r=list();$("#ttl").textContent=q?`Results for “${q}”`:(CATS.find(c=>c[0]===cat)||CATS[0])[0]==="All"?"Trending now":CATS.find(c=>c[0]===cat)[1];
+  $("#grid").innerHTML=r.length?r.map(card).join(""):`<div class="empty">Nothing matches yet. Try another brand or category.</div>`}
+function counts(){const c=bag.reduce((s,i)=>s+i.q,0);$("#bc").textContent=$("#bc2").textContent=c||"";$("#wc").textContent=$("#wc2").textContent=wish.size||""}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1800)}
+const close=()=>["#pd","#dr","#scrim"].forEach(s=>$(s).classList.remove("on"));
+const byPid=pid=>P.find(p=>p.pid===pid);
+
+function openP(i){const p=P[i];
+  $("#pd").innerHTML=`<button class="x" data-close aria-label="Close">✕</button><div class="pdg"><div><div class="gal" id="gal">${p.imgs.map((s,k)=>img(s,p.name+" photo "+(k+1),k>0)).join("")}</div>${p.imgs.length>1?`<div class="dots" id="dots">${p.imgs.map((_,k)=>`<button data-dot="${k}" class="${k?"":"on"}" aria-label="Photo ${k+1}"><i></i></button>`).join("")}</div>`:""}</div>
+  <div class="pdi"><p class="sh">${esc(p.shop)}</p><h3>${esc(p.name)}</h3><p class="bp">${priceHtml(p)}</p>
+  <div class="stat"><span>★ ${p.rating} · ${n(p.reviews)} reviews</span><span>${n(p.sold)} sold</span><span>▶ ${n(p.views)} views</span></div>
+  <button class="big" data-add="${p.pid}">Add to bag</button>
+  <a class="big acc" href="${shopUrl(p)}" target="_blank" rel="noopener">Buy now on TikTok Shop</a>
+  <button class="big alt" data-wish="${p.pid}">${wish.has(p.pid)?"Saved to wishlist ♥":"Save to wishlist"}</button>
+  <a class="lnk" href="${vidUrl(p)}" target="_blank" rel="noopener">Watch the viral video by @${esc(p.creator)} →</a>
+  <p class="note" style="margin-top:14px">Sizes, colors and shipping are chosen on the seller's TikTok Shop listing.</p></div></div>`;
+  $("#pd").classList.add("on");$("#scrim").classList.add("on");$("#pd").scrollTop=0;
+  const g=$("#gal");g.addEventListener("scroll",()=>{const k=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll("#dots button").forEach((b,j)=>b.classList.toggle("on",j===k))},{passive:true})}
+
+function renderBag(){const items=bag.map(i=>({...i,p:byPid(i.pid)})).filter(i=>i.p);const total=items.reduce((s,i)=>s+i.p.min*i.q,0);
+  $("#dr").innerHTML=`<div class="drh"><h3 class="d">Your bag</h3><button class="ib" data-close aria-label="Close">✕</button></div>
+  <div class="drb">${items.length?items.map((i,k)=>`<div class="li">${img(i.p.imgs[0],i.p.name)}<div><b>${esc(i.p.name)}</b><small>${esc(i.p.shop)} · ${i.p.min?(i.p.max>i.p.min?"from ":"")+$$(i.p.min):"price on TikTok"}</small>
+  <div class="qty"><button data-q="${k}" data-d="-1" aria-label="Less">−</button><span>${i.q}</span><button data-q="${k}" data-d="1" aria-label="More">+</button></div><a class="lnk" style="margin-top:6px;font-size:13px" href="${shopUrl(i.p)}" target="_blank" rel="noopener">Buy on TikTok Shop →</a></div><button class="rm" data-rm="${k}">Remove</button></div>`).join(""):`<div class="empty">Your bag is empty.<br>Go find what's going viral.</div>`}</div>
+  <div class="drf"><div class="row"><span>Estimated total</span><span>${$$(total)}</span></div><p class="note">Based on each item's lowest TikTok Shop price. Final price depends on the size and color you pick.</p>
+  <button class="big" id="checkout" ${items.length?"":"disabled style=\"opacity:.4\""}>Checkout</button></div>`}
+function renderWish(){const items=P.filter(p=>wish.has(p.pid));
+  $("#dr").innerHTML=`<div class="drh"><h3 class="d">Wishlist</h3><button class="ib" data-close aria-label="Close">✕</button></div>
+  <div class="drb">${items.length?items.map(p=>`<div class="li">${img(p.imgs[0],p.name)}<div><b>${esc(p.name)}</b><small>${esc(p.shop)}</small><div class="pr" style="font-size:14px">${priceHtml(p)}</div></div><button class="rm" data-open="${p.i}">View</button></div>`).join(""):`<div class="empty">Tap the heart on anything to save it here.</div>`}</div>`}
+function renderSearch(){$("#dr").innerHTML=`<div class="drh"><h3 class="d">Search</h3><button class="ib" data-close aria-label="Close">✕</button></div><div class="srow"><input id="q2" type="search" placeholder="Bras, wigs, sets, brands" aria-label="Search" value="${esc(q)}"></div><div class="drb" id="sres"></div>`;
+  const run=()=>{const v=$("#q2").value.trim().toLowerCase();$("#sres").innerHTML=(v?P.filter(p=>(p.name+" "+p.shop+" "+p.cat).toLowerCase().includes(v)):[...P].sort((a,b)=>b.views-a.views).slice(0,8)).map(p=>`<div class="li">${img(p.imgs[0],p.name)}<div><b>${esc(p.name)}</b><small>${esc(p.shop)} · ${p.min?$$(p.min):""}</small></div><button class="rm" data-open="${p.i}">View</button></div>`).join("")||'<div class="empty">No matches.</div>'};
+  $("#q2").addEventListener("input",run);run()}
+const openDr=fn=>{$("#pd").classList.remove("on");fn();$("#dr").classList.add("on");$("#scrim").classList.add("on")};
+function save(){ls.set("casa2-bag",bag);ls.set("casa2-wish",[...wish]);counts()}
+
+document.addEventListener("click",e=>{const t=e.target.closest("[data-cat],[data-open],[data-wish],[data-add],[data-q],[data-rm],[data-dot],[data-close],#checkout");if(!t)return;
+  if(t.dataset.cat){cat=t.dataset.cat;ls.set("casa2-cat",cat);renderCats();renderGrid()}
+  else if(t.dataset.open){openP(+t.dataset.open)}
+  else if(t.dataset.dot){const g=$("#gal");g.scrollTo({left:g.clientWidth*+t.dataset.dot,behavior:"smooth"})}
+  else if(t.dataset.wish){const id=t.dataset.wish;wish.has(id)?wish.delete(id):wish.add(id);save();renderGrid();toast(wish.has(id)?"Saved to wishlist":"Removed from wishlist");if(t.classList.contains("big"))t.textContent=wish.has(id)?"Saved to wishlist ♥":"Save to wishlist"}
+  else if(t.dataset.add){const f=bag.find(i=>i.pid===t.dataset.add);f?f.q++:bag.push({pid:t.dataset.add,q:1});save();toast("Added to bag")}
+  else if(t.dataset.q){const i=bag[+t.dataset.q];i.q+=+t.dataset.d;if(i.q<1)bag.splice(+t.dataset.q,1);save();renderBag()}
+  else if(t.dataset.rm){bag.splice(+t.dataset.rm,1);save();renderBag()}
+  else if(t.id==="checkout"){toast("Casa checkout is coming soon. Use Buy on TikTok Shop for now.")}
+  else if("close" in t.dataset)close()});
+$("#scrim").onclick=close;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close();const g=$("#gal");if(g&&$("#pd").classList.contains("on")&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))g.scrollBy({left:(e.key==="ArrowRight"?1:-1)*g.clientWidth,behavior:"smooth"})});
+$("#openBag").onclick=$("#tBag").onclick=()=>openDr(renderBag);
+$("#openWish").onclick=$("#tWish").onclick=()=>openDr(renderWish);
+$("#tSearch").onclick=()=>openDr(renderSearch);
+$("#tShop").onclick=$("#home").onclick=e=>{e.preventDefault();close();window.scrollTo({top:0,behavior:"smooth"})};
+$("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();renderGrid()});
+$("#sort").onchange=e=>{sort=e.target.value;renderGrid()};
+if(!CATS.some(c=>c[0]===cat))cat="All";
+renderCats();renderGrid();counts();
+}
+</script>
+</body>
+</html>

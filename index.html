@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Casa: Fashion Trends</title>
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#f7f5f1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: loud, fast fashion retail — Fashion Nova energy, built from what's selling on TikTok right now.
    IDEA: a shoppable TikTok feed; every product carries its real TikTok Shop price, units sold and the video that made it viral.
    PICTURE: real product photography in 3:4 tiles, sold-count stickers, a hero collage of the top sellers.
    COLOUR and TYPE: black/white with one hot rose accent; Anton display, Inter UI.
    LAYOUT: promo strip, sticky header, hero, category rail, product grid, product sheet, bag drawer, phone tab bar. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#0b0b0c,#f6f6f6);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e8e8ea,#26262a);--card:light-dark(#f4f4f5,#17171b);--acc:#ff2d6f}
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#0e0d0c);--ink:light-dark(#141312,#efebe4);--mut:light-dark(#77726b,#9d978e);--line:light-dark(#e2ddd5,#2a2724);--card:light-dark(#ece8e1,#1a1816);--acc:light-dark(#141312,#efebe4);--sale:light-dark(#8a2b22,#d77a6d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.d{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;text-transform:uppercase}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.d{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -28,47 +28,47 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <body>
 
 <style>
-.promo{background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
-.promo div{display:inline-block;padding:9px 0;animation:mq 30s linear infinite}
+.promo{background:var(--card);color:var(--ink);font-size:12px;font-weight:500;letter-spacing:.04em;overflow:hidden;white-space:nowrap}
+.promo div{display:inline-block;padding:9px 0;animation:mq 60s linear infinite}
 .promo span{margin:0 26px}
 @keyframes mq{to{transform:translateX(-50%)}}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:10px;height:64px}
-.logo{font-size:34px;letter-spacing:.06em;color:inherit;text-decoration:none}
+.logo{font-size:30px;letter-spacing:.32em;font-weight:500;color:inherit;text-decoration:none}
 .srch{flex:1;max-width:460px;margin-left:auto;position:relative}
-.srch input{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 16px 0 42px}
+.srch input{width:100%;height:44px;border-radius:0;border-width:0 0 1px;background:transparent;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 16px 0 42px}
 .srch svg{position:absolute;left:14px;top:13px;width:18px;height:18px;opacity:.6}
 .ib{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .ib:hover{background:var(--card)}.ib svg{width:22px;height:22px}
-.ib b,.tabs b{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px}
+.ib b,.tabs b{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--bg);font-size:11px;display:grid;place-items:center;padding:0 4px}
 .ib b:empty,.tabs b:empty{display:none}
 @media(max-width:600px){.srch,.hd .hide-m{display:none}.hd .logo{margin-right:auto}}
 </style>
 <div class="promo" aria-label="Announcements"><div id="mq"></div></div>
 <header><div class="wrap hd">
   <a href="#" class="logo d" id="home">CASA</a>
-  <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Search bras, wigs, sets, brands" autocomplete="off" aria-label="Search"></label>
+  <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search"></label>
   <button class="ib hide-m" id="openWish" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><b id="wc"></b></button>
   <button class="ib" id="openBag" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="bc"></b></button>
 </div></header>
 
 <style>
-.hero{background:var(--acc);color:#fff;overflow:hidden}
+.hero{background:var(--bg);color:var(--ink);overflow:hidden;border-bottom:1px solid var(--line)}
 .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-block:clamp(26px,5vw,60px)}
-.hero h1{font-size:clamp(46px,8vw,100px);margin:0}
-.hero p{font-size:17px;max-width:30em;margin:16px 0 22px}
-.cta{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:26px;background:#0b0b0c;color:#fff;font-weight:700;text-decoration:none}
+.hero h1{font-size:clamp(42px,6.4vw,84px);margin:0;font-weight:400}.hero .ey{font-size:13px;color:var(--mut);margin:0 0 18px}
+.hero p{font-size:17px;max-width:28em;margin:20px 0 28px;color:var(--mut)}
+.cta{display:inline-flex;align-items:center;height:52px;padding:0 34px;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;letter-spacing:.08em;text-decoration:none}
 .col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
-.col figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:rgba(255,255,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.28)}
-.col figure:nth-child(2){margin-top:28px}
+.col figure{margin:0;overflow:hidden;aspect-ratio:3/4;background:var(--card)}
+.col figure:nth-child(2){margin-top:48px}
 .col img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:600px){.hg{grid-template-columns:1fr}}
 </style>
 <section class="hero"><div class="wrap hg">
   <div>
-    <h1 class="d">Fashion trends, straight from TikTok</h1>
-    <p>The bras, sets, wigs and beauty TikTok can't stop buying, with real prices and the videos that made them blow up.</p>
-    <a class="cta" href="#shop">Shop what's viral</a>
+    <p class="ey">Casa · The fashion trends edit</p><h1 class="d">What everyone is wearing <i>right now</i></h1>
+    <p>A considered edit of the pieces trending across TikTok: the sets, lingerie, hair and beauty people are actually buying, priced from the source.</p>
+    <a class="cta" href="#shop">Shop the edit</a>
   </div>
   <div class="col" id="heroCol" aria-hidden="true"></div>
 </div></section>
@@ -76,34 +76,34 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 <style>
 .rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 6px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.chip{flex:none;scroll-snap-align:start;height:40px;padding:0 18px;border-radius:20px;border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{flex:none;scroll-snap-align:start;height:44px;padding:0 4px;margin-right:18px;border-bottom:1px solid transparent;font-size:14px;font-weight:500;color:var(--mut);white-space:nowrap}
+.chip.on{color:var(--ink);border-color:var(--ink)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 16px}
-.bar h2{font-size:clamp(32px,4vw,46px);margin:0}
-.bar select{height:40px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;padding:0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px 18px;padding-bottom:64px}
+.bar h2{font-size:clamp(30px,3.6vw,42px);margin:0}
+.bar select{height:44px;border-radius:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:40px 20px;padding-bottom:72px}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}}
-.ph{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--card)}
+.ph{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:0;overflow:hidden;background:var(--card)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s,transform .4s}
 .ph img+img{opacity:0}
 @media(hover:hover){.ph:hover img+img{opacity:1}.ph:hover img{transform:scale(1.02)}}
-.stk{position:absolute;left:8px;top:8px;background:#fff;color:#0b0b0c;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:800;z-index:1}
-.stk.hot{background:var(--acc);color:#fff}
+.stk{position:absolute;left:10px;top:10px;background:var(--bg);color:var(--ink);padding:4px 8px;font-size:11px;font-weight:500;letter-spacing:.04em;z-index:1}
+.stk.hot{background:var(--ink);color:var(--bg)}
 .meta{padding:10px 2px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
-.meta .t{font-size:14px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta .t{font-size:14px;font-weight:400;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta .s{color:var(--mut);font-size:13px;grid-column:1}
-.pr{font-weight:800;font-size:15px;white-space:nowrap;grid-column:1}
+.pr{font-weight:500;font-size:14px;white-space:nowrap;grid-column:1}
 .pr s{color:var(--mut);font-weight:500;font-size:13px;margin-left:6px}
-.pr em{color:var(--acc);font-style:normal;font-size:13px;margin-left:6px}
+.pr em{color:var(--sale);font-style:normal;font-size:13px;margin-left:6px}
 .heart{grid-column:2;grid-row:1/3;width:44px;height:44px;margin:-10px -10px 0 0;display:grid;place-items:center}
-.heart svg{width:20px;height:20px}.heart.on svg{fill:var(--acc);stroke:var(--acc)}
+.heart svg{width:19px;height:19px;stroke-width:1.5}.heart.on svg{fill:var(--ink);stroke:var(--ink)}
 .empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--mut)}
 .note{color:var(--mut);font-size:13px;margin:0 0 8px}
 </style>
 <main id="shop" class="wrap">
   <nav class="rail" id="cats" aria-label="Categories"></nav>
-  <div class="bar"><h2 class="d" id="ttl">Trending now</h2>
-    <select id="sort" aria-label="Sort"><option value="v">Most viral</option><option value="s">Best sellers</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="r">Top rated</option></select></div>
+  <div class="bar"><h2 class="d" id="ttl">The edit</h2>
+    <select id="sort" aria-label="Sort"><option value="c">Curated</option><option value="v">Most viewed</option><option value="s">Best sellers</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="r">Top rated</option></select></div>
   <p class="note">Prices, ratings and units sold are from each product's TikTok Shop listing (Dec 4, 2026). Viral views are from the TikTok video that featured it.</p>
   <div class="grid" id="grid"></div>
 </main>
@@ -112,39 +112,39 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;z-index:41;background:var(--bg);overflow-y:auto}
-.pd{left:50%;top:50%;width:min(980px,94vw);max-height:92vh;border-radius:20px;transform:translate(-50%,-47%) scale(.98);opacity:0;pointer-events:none;transition:all .22s}
+.pd{left:50%;top:50%;width:min(1000px,94vw);max-height:92vh;border-radius:0;transform:translate(-50%,-47%) scale(.98);opacity:0;pointer-events:none;transition:all .22s}
 .pd.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
 .pdg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--card);border-radius:20px 0 0 20px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--card)}
 .gal::-webkit-scrollbar{display:none}
 .gal img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start}
 .dots{display:flex;gap:6px;justify-content:center;padding:10px 0 0}
 .dots button{width:44px;height:44px;display:grid;place-items:center}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots .on i{background:var(--ink)}
 .pdi{padding:28px}
 .pdi .sh{color:var(--mut);font-size:13px;font-weight:600;margin:0 0 6px}
-.pdi h3{font-size:21px;margin:0 0 10px;line-height:1.3}
-.bp{font-size:26px;font-weight:800;margin:0 0 14px}.bp s{font-size:16px;color:var(--mut);font-weight:500;margin-left:8px}.bp em{font-style:normal;color:var(--acc);font-size:15px;margin-left:8px}
+.pdi h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:28px;margin:0 0 12px;line-height:1.2}
+.bp{font-size:20px;font-weight:500;margin:0 0 14px}.bp s{font-size:16px;color:var(--mut);font-weight:500;margin-left:8px}.bp em{font-style:normal;color:var(--sale);font-size:15px;margin-left:8px}
 .stat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.stat span{background:var(--card);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap}
-.big{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:27px;background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;text-decoration:none}
-.big.alt{background:transparent;border:1.5px solid var(--ink);color:var(--ink);margin-top:10px}
-.big.acc{background:var(--acc);color:#fff;margin-top:10px}
-.lnk{display:block;margin-top:16px;font-weight:600;color:var(--acc)}
+.stat span{border:1px solid var(--line);padding:8px 12px;font-size:12px;font-weight:500;color:var(--mut);white-space:nowrap}
+.big{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:0;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;letter-spacing:.06em;text-decoration:none}
+.big.alt{background:transparent;border:0;color:var(--mut);margin-top:4px;text-decoration:underline;text-underline-offset:4px}
+.big.acc{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-top:10px}
+.lnk{display:block;margin-top:16px;font-weight:500;font-size:14px;color:var(--ink);text-underline-offset:4px}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 @media(max-width:700px){.pd{left:0;right:0;top:auto;bottom:0;width:100%;border-radius:20px 20px 0 0;transform:translateY(100%);opacity:1}.pd.on{transform:none}.pdg{grid-template-columns:1fr}.gal{border-radius:20px 20px 0 0}.gal img{aspect-ratio:1}}
 .dr{top:0;right:0;bottom:0;width:min(420px,100vw);transform:translateX(100%);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .dr.on{transform:none}
 .drh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
-.drh h3{font-size:30px;margin:0}
+.drh h3{font-size:28px;margin:0}
 .drb{flex:1;overflow-y:auto;padding:4px 20px}
 .li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
-.li img{width:72px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--card)}
+.li img{width:72px;aspect-ratio:3/4;object-fit:cover;background:var(--card)}
 .li b{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}.li small{color:var(--mut);font-size:13px}
 .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:22px;margin-top:6px;width:max-content}
 .qty button{width:36px;height:36px}.qty span{min-width:20px;text-align:center;font-weight:700;font-size:14px}
 .rm{color:var(--mut);font-size:13px;text-decoration:underline;min-height:44px;padding:0 4px}
 .drf{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.row{display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;font-weight:500;margin-bottom:6px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:24px;font-weight:600;font-size:14px;opacity:0;transition:all .25s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .tabs{display:none}
@@ -155,9 +155,9 @@ body{padding-bottom:62px}}
 .srow{padding:12px 20px;border-bottom:1px solid var(--line)}
 .srow input{width:100%;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 16px}
 footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--mut);font-size:13px}
-footer .d{font-size:28px;color:var(--ink)}
+footer .d{font-size:24px;letter-spacing:.32em;color:var(--ink)}
 </style>
-<footer><div class="wrap"><div class="d">CASA</div><p>Casa: Fashion Trends. Viral fashion and finds from TikTok. Products are sold by their TikTok Shop sellers; brand names belong to their owners.</p></div></footer>
+<footer><div class="wrap"><div class="d">CASA</div><p>Casa: Fashion Trends. A curated edit of what is trending. Products are sold by their TikTok Shop sellers; brand names belong to their owners.</p></div></footer>
 
 <nav class="tabs" aria-label="App">
   <button id="tShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10H3z"/></svg>Shop</button>
@@ -225,11 +225,11 @@ const RAW=[
 ];
 const IMG=k=>`https://p16-oec-general-useast5.ttcdn-us.com/${k.includes("/")?k:"tos-useast5-i-omjb5zjo8w-tx/"+k}~tplv-fhlh96nyum-crop-webp:600:800.webp`;
 const P=RAW.map(([pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs],i)=>({pid,name,shop,min,max,list,sold,rating,reviews,cat,vid,creator,views,imgs:imgs.map(IMG),i}));
-const CATS=[["All","All viral"],["Clothing","Clothing"],["Bras","Bras & intimates"],["Shoes","Shoes"],["Hair","Hair & wigs"],["Beauty","Beauty"],["Finds","Viral finds"]];
+const CATS=[["All","The edit"],["Clothing","Ready-to-wear"],["Bras","Lingerie"],["Shoes","Shoes"],["Hair","Hair"],["Beauty","Beauty"],["Finds","Lifestyle"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let wish=new Set(ls.get("casa2-wish",[])),bag=ls.get("casa2-bag",[]),cat=ls.get("casa2-cat","All"),sort="v",q="";
+let wish=new Set(ls.get("casa2-wish",[])),bag=ls.get("casa2-bag",[]),cat=ls.get("casa2-cat","All"),sort="c",q="";
 const n=x=>x>=1e6?(x/1e6).toFixed(x>=1e7?0:1).replace(/\.0$/,"")+"M":x>=1e3?(x/1e3).toFixed(x>=1e4?0:1).replace(/\.0$/,"")+"K":String(x);
 const $$=x=>"$"+x.toFixed(2);
 const off=p=>p.list>p.min&&p.min?Math.round((1-p.min/p.list)*100):0;
@@ -239,16 +239,16 @@ const vidUrl=p=>`https://www.tiktok.com/@${p.creator}/video/${p.vid}`;
 const heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>';
 const img=(src,alt,lazy=true)=>`<img src="${src}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
 
-$("#mq").innerHTML=Array(2).fill(["Viral on TikTok, now on Casa",`${P.length} trending products`,"Real TikTok Shop prices","New drops as they trend"].map(t=>`<span>${t}</span><span>✦</span>`).join("")).join("");
+$("#mq").innerHTML=Array(2).fill(["The fashion trends edit",`${P.length} pieces trending now`,"Priced from the source","New arrivals as they trend"].map(t=>`<span>${t}</span><span>·</span>`).join("")).join("");
 $("#heroCol").innerHTML=[0,3,12].map(i=>`<figure>${img(P[i].imgs[0],P[i].name,false)}</figure>`).join("");
 
 function renderCats(){$("#cats").innerHTML=CATS.map(([k,l])=>`<button class="chip${k===cat?" on":""}" data-cat="${k}">${l}</button>`).join("")}
 function list(){const r=P.filter(p=>(cat==="All"||p.cat===cat)&&(!q||(p.name+" "+p.shop+" "+p.cat+" "+p.creator).toLowerCase().includes(q)));
-  const f={v:(a,b)=>b.views-a.views,s:(a,b)=>b.sold-a.sold,lo:(a,b)=>(a.min||1e9)-(b.min||1e9),hi:(a,b)=>b.min-a.min,r:(a,b)=>b.rating-a.rating||b.reviews-a.reviews}[sort];
+  const ORD=["Clothing","Bras","Shoes","Hair","Beauty","Finds"];const f={c:(a,b)=>ORD.indexOf(a.cat)-ORD.indexOf(b.cat)||b.views-a.views,v:(a,b)=>b.views-a.views,s:(a,b)=>b.sold-a.sold,lo:(a,b)=>(a.min||1e9)-(b.min||1e9),hi:(a,b)=>b.min-a.min,r:(a,b)=>b.rating-a.rating||b.reviews-a.reviews}[sort];
   return r.sort(f)}
-function card(p){const hot=p.views>=1e6;return `<article><button class="ph" data-open="${p.i}" aria-label="${esc(p.name)}"><span class="stk${hot?" hot":""}">${hot?"▶ "+n(p.views)+" views":n(p.sold)+" sold"}</span>${img(p.imgs[0],p.name)}${p.imgs[1]?img(p.imgs[1],""):""}</button>
-  <div class="meta"><div class="t">${esc(p.name)}</div><button class="heart${wish.has(p.pid)?" on":""}" data-wish="${p.pid}" aria-label="Save to wishlist">${heartSvg}</button><div class="s">${esc(p.shop)} · ★ ${p.rating}</div><div class="pr">${priceHtml(p)}</div></div></article>`}
-function renderGrid(){const r=list();$("#ttl").textContent=q?`Results for “${q}”`:(CATS.find(c=>c[0]===cat)||CATS[0])[0]==="All"?"Trending now":CATS.find(c=>c[0]===cat)[1];
+function card(p){const hot=p.views>=1e6||p.sold>=5e4;return `<article><button class="ph" data-open="${p.i}" aria-label="${esc(p.name)}"><span class="stk${hot?" hot":""}">${hot?"Trending":n(p.sold)+" sold"}</span>${img(p.imgs[0],p.name)}${p.imgs[1]?img(p.imgs[1],""):""}</button>
+  <div class="meta"><div class="t">${esc(p.name)}</div><button class="heart${wish.has(p.pid)?" on":""}" data-wish="${p.pid}" aria-label="Save to wishlist">${heartSvg}</button><div class="s">${esc(p.shop)}</div><div class="pr">${priceHtml(p)}</div></div></article>`}
+function renderGrid(){const r=list();$("#ttl").textContent=q?`Results for “${q}”`:(CATS.find(c=>c[0]===cat)||CATS[0])[0]==="All"?"The edit":CATS.find(c=>c[0]===cat)[1];
   $("#grid").innerHTML=r.length?r.map(card).join(""):`<div class="empty">Nothing matches yet. Try another brand or category.</div>`}
 function counts(){const c=bag.reduce((s,i)=>s+i.q,0);$("#bc").textContent=$("#bc2").textContent=c||"";$("#wc").textContent=$("#wc2").textContent=wish.size||""}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1800)}
@@ -258,11 +258,11 @@ const byPid=pid=>P.find(p=>p.pid===pid);
 function openP(i){const p=P[i];
   $("#pd").innerHTML=`<button class="x" data-close aria-label="Close">✕</button><div class="pdg"><div><div class="gal" id="gal">${p.imgs.map((s,k)=>img(s,p.name+" photo "+(k+1),k>0)).join("")}</div>${p.imgs.length>1?`<div class="dots" id="dots">${p.imgs.map((_,k)=>`<button data-dot="${k}" class="${k?"":"on"}" aria-label="Photo ${k+1}"><i></i></button>`).join("")}</div>`:""}</div>
   <div class="pdi"><p class="sh">${esc(p.shop)}</p><h3>${esc(p.name)}</h3><p class="bp">${priceHtml(p)}</p>
-  <div class="stat"><span>★ ${p.rating} · ${n(p.reviews)} reviews</span><span>${n(p.sold)} sold</span><span>▶ ${n(p.views)} views</span></div>
+  <div class="stat"><span>★ ${p.rating} · ${n(p.reviews)} reviews</span><span>${n(p.sold)} sold</span><span>${n(p.views)} views on TikTok</span></div>
   <button class="big" data-add="${p.pid}">Add to bag</button>
   <a class="big acc" href="${shopUrl(p)}" target="_blank" rel="noopener">Buy now on TikTok Shop</a>
-  <button class="big alt" data-wish="${p.pid}">${wish.has(p.pid)?"Saved to wishlist ♥":"Save to wishlist"}</button>
-  <a class="lnk" href="${vidUrl(p)}" target="_blank" rel="noopener">Watch the viral video by @${esc(p.creator)} →</a>
+  <button class="big alt" data-wish="${p.pid}">${wish.has(p.pid)?"Saved to wishlist":"Save to wishlist"}</button>
+  <a class="lnk" href="${vidUrl(p)}" target="_blank" rel="noopener">See it styled by @${esc(p.creator)} →</a>
   <p class="note" style="margin-top:14px">Sizes, colors and shipping are chosen on the seller's TikTok Shop listing.</p></div></div>`;
   $("#pd").classList.add("on");$("#scrim").classList.add("on");$("#pd").scrollTop=0;
   const g=$("#gal");g.addEventListener("scroll",()=>{const k=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll("#dots button").forEach((b,j)=>b.classList.toggle("on",j===k))},{passive:true})}
@@ -270,7 +270,7 @@ function openP(i){const p=P[i];
 function renderBag(){const items=bag.map(i=>({...i,p:byPid(i.pid)})).filter(i=>i.p);const total=items.reduce((s,i)=>s+i.p.min*i.q,0);
   $("#dr").innerHTML=`<div class="drh"><h3 class="d">Your bag</h3><button class="ib" data-close aria-label="Close">✕</button></div>
   <div class="drb">${items.length?items.map((i,k)=>`<div class="li">${img(i.p.imgs[0],i.p.name)}<div><b>${esc(i.p.name)}</b><small>${esc(i.p.shop)} · ${i.p.min?(i.p.max>i.p.min?"from ":"")+$$(i.p.min):"price on TikTok"}</small>
-  <div class="qty"><button data-q="${k}" data-d="-1" aria-label="Less">−</button><span>${i.q}</span><button data-q="${k}" data-d="1" aria-label="More">+</button></div><a class="lnk" style="margin-top:6px;font-size:13px" href="${shopUrl(i.p)}" target="_blank" rel="noopener">Buy on TikTok Shop →</a></div><button class="rm" data-rm="${k}">Remove</button></div>`).join(""):`<div class="empty">Your bag is empty.<br>Go find what's going viral.</div>`}</div>
+  <div class="qty"><button data-q="${k}" data-d="-1" aria-label="Less">−</button><span>${i.q}</span><button data-q="${k}" data-d="1" aria-label="More">+</button></div><a class="lnk" style="margin-top:6px;font-size:13px" href="${shopUrl(i.p)}" target="_blank" rel="noopener">Buy on TikTok Shop →</a></div><button class="rm" data-rm="${k}">Remove</button></div>`).join(""):`<div class="empty">Your bag is empty.</div>`}</div>
   <div class="drf"><div class="row"><span>Estimated total</span><span>${$$(total)}</span></div><p class="note">Based on each item's lowest TikTok Shop price. Final price depends on the size and color you pick.</p>
   <button class="big" id="checkout" ${items.length?"":"disabled style=\"opacity:.4\""}>Checkout</button></div>`}
 function renderWish(){const items=P.filter(p=>wish.has(p.pid));
@@ -286,7 +286,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-cat],[data
   if(t.dataset.cat){cat=t.dataset.cat;ls.set("casa2-cat",cat);renderCats();renderGrid()}
   else if(t.dataset.open){openP(+t.dataset.open)}
   else if(t.dataset.dot){const g=$("#gal");g.scrollTo({left:g.clientWidth*+t.dataset.dot,behavior:"smooth"})}
-  else if(t.dataset.wish){const id=t.dataset.wish;wish.has(id)?wish.delete(id):wish.add(id);save();renderGrid();toast(wish.has(id)?"Saved to wishlist":"Removed from wishlist");if(t.classList.contains("big"))t.textContent=wish.has(id)?"Saved to wishlist ♥":"Save to wishlist"}
+  else if(t.dataset.wish){const id=t.dataset.wish;wish.has(id)?wish.delete(id):wish.add(id);save();renderGrid();toast(wish.has(id)?"Saved to wishlist":"Removed from wishlist");if(t.classList.contains("big"))t.textContent=wish.has(id)?"Saved to wishlist":"Save to wishlist"}
   else if(t.dataset.add){const f=bag.find(i=>i.pid===t.dataset.add);f?f.q++:bag.push({pid:t.dataset.add,q:1});save();toast("Added to bag")}
   else if(t.dataset.q){const i=bag[+t.dataset.q];i.q+=+t.dataset.d;if(i.q<1)bag.splice(+t.dataset.q,1);save();renderBag()}
   else if(t.dataset.rm){bag.splice(+t.dataset.rm,1);save();renderBag()}

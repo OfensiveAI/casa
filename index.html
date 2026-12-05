@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casa: Fashion Trends</title>
@@ -114,8 +114,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </main>
 
 <style>
-.disc{padding:calc(var(--sat) + 124px) 0 0}
-.seg{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line);position:sticky;top:calc(var(--sat) + 124px);background:#fff;z-index:5}
+.disc{padding:calc(var(--sat) + 76px) 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line);position:sticky;top:calc(var(--sat) + 72px);background:#fff;z-index:5}
 .seg button{height:56px;font-size:16px;color:var(--mut);border-bottom:3px solid transparent}
 .seg button.on{color:var(--ink);border-color:var(--blue)}
 .cats{padding:18px;display:grid;gap:14px}
@@ -129,7 +129,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </div></main>
 
 <style>
-.list{padding:calc(var(--sat) + 128px) 14px 0}
+.list{padding:calc(var(--sat) + 76px) 14px 0}
 .lhead{display:flex;align-items:center;justify-content:space-between;margin:8px 4px 14px}
 .lhead h2{font-size:20px;margin:0}
 .lhead select{height:40px;border:1px solid var(--line);border-radius:20px;background:#fff;font:500 14px Jost,sans-serif;padding:0 12px;color:var(--ink)}
@@ -261,6 +261,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .btn.o{background:#fff;color:#111;border:2px solid #111;margin-top:10px}
 .btn.t{background:none;color:#111;height:48px;text-decoration:underline;text-underline-offset:4px}
 .note{color:var(--mut);font-size:13px;margin:12px 0 0}
+.szh{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}.szh b{font-size:13px;letter-spacing:.08em}.szh button{font-size:13px;text-decoration:underline;color:#444}
+.sz{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.sz button{min-width:52px;height:44px;padding:0 12px;border:1px solid #cfcfcf;font-size:14px;background:#fff}.sz button.on{background:#111;color:#fff;border-color:#111}.sz.need button{border-color:#d0021b}
+.fsb{background:#111;color:#fff;text-align:center;padding:12px;font-size:14px}.fsb.on{background:#0a7d3a}
+.tot .r.s{font-size:15px;font-weight:400;color:#444}.testm{background:#fff6d6;color:#6b5300!important;padding:8px 10px;margin:8px 0 12px!important}
+#pp{margin:6px 0 12px;min-height:56px}.lk{text-decoration:underline;font-size:13px;color:#444;padding:0}
+.row{display:block;width:100%;text-align:left;background:#fff;padding:18px;border-bottom:1px solid var(--line);font-size:15px}.pad{padding:0 18px;color:var(--mut)}
+.oi img{width:90px;aspect-ratio:3/4;object-fit:cover}.legal{background:#fff;padding:6px 20px 30px;line-height:1.6;font-size:15px;color:#333}.legal h4{margin:20px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.qty .rm{width:auto;height:auto;border:0;border-radius:0;margin-left:auto}
+.ok{width:64px;height:64px;border-radius:50%;background:#111;color:#fff;font-size:30px;display:grid;place-items:center;margin:0 auto 14px}
 .toast{position:fixed;left:50%;bottom:calc(100px + var(--sab));transform:translate(-50%,16px);background:#111;color:#fff;padding:12px 20px;border-radius:24px;font-size:15px;opacity:0;transition:all .25s;z-index:90;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -328,7 +337,13 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let wish=new Set(ls.get("casa3-wish",[])),bag=ls.get("casa3-bag",[]),readN=new Set(ls.get("casa3-read",[]));
 const n=x=>x>=1e6?(x/1e6).toFixed(x>=1e7?0:1).replace(/\.0$/,"")+"M":x>=1e3?(x/1e3).toFixed(x>=1e4?0:1).replace(/\.0$/,"")+"K":String(x);
 const $$=x=>"$"+x.toFixed(2);
-const price=p=>p.min?`${p.max>p.min?"From ":""}${$$(p.min)}${p.list>p.min?`<s>${$$(p.list)}</s><em>-${Math.round((1-p.min/p.list)*100)}%</em>`:""}`:"See price on TikTok Shop";
+const MK=1.25,FREE_SHIP=50,SHIP=5.99,PP_CLIENT="test",SUPPORT="";
+const cp=x=>x?Math.ceil(x*MK)-0.01:0;const sp=p=>cp(p.min);
+const price=p=>p.min?`${$$(sp(p))}${p.list>p.min?`<s>${$$(cp(p.list))}</s><em>-${Math.round((1-p.min/p.list)*100)}%</em>`:""}`:"Sold out";
+const SIZES={Clothing:["XS","S","M","L","XL","2XL","3XL"],Bras:["S","M","L","XL","2XL","3XL"],Shoes:["5","6","7","8","9","10","11"]};
+let orders=ls.get("casa3-orders",[]),pickSize=null;
+const cents=x=>Math.round(x*100);const m2=c=>(c/100).toFixed(2);
+function totals(){const it=bag.map(b=>({...b,p:P.find(x=>x.pid===b.pid)})).filter(b=>b.p&&b.p.min);const sub=it.reduce((s,b)=>s+cents(sp(b.p))*b.q,0);const ship=sub&&sub<FREE_SHIP*100?cents(SHIP):0;return{it,sub,ship,tot:sub+ship}}
 const shopUrl=p=>`https://shop.tiktok.com/us/pdp/x/${p.pid}`;
 const vidUrl=p=>`https://www.tiktok.com/@${p.creator}/video/${p.vid}`;
 const im=(src,alt="",lazy=true)=>`<img src="${src}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
@@ -347,9 +362,8 @@ $("#staples").innerHTML=[["The bra edit","Bras"],["Ready-to-wear","Clothing"],["
 $("#popular").innerHTML=[...P].sort((a,b)=>b.sold-a.sold).slice(0,10).map(card).join("");
 
 // ---------- discover
-const SEG={fashion:[["Trending","All","Clothing",0],["New in","Clothing","Clothing",2],["Lingerie","Bras","Bras",0],["Hair & wigs","Hair","Hair",0],["Shoes","Shoes","Shoes",0]],beauty:[["Beauty","Beauty","Beauty",1],["Fragrance","Beauty","Beauty",6],["Nails","Beauty","Beauty",7]],life:[["Viral finds","Finds","Finds",0],["Home","Finds","Finds",2],["Snacks & wellness","Finds","Finds",10]]};
-const nth=(c,k)=>{const a=P.filter(p=>p.cat===c);return a[Math.min(k,a.length-1)]};
-function renderCats(k){$("#cats").innerHTML=SEG[k].map(([t,c,pc,k2])=>`<button class="cat" data-list="${c}"><b class="up">${t}</b>${im(nth(pc,k2).imgs[0],t)}</button>`).join("")}
+const SEG={fashion:[["Trending","All",0],["New in","Clothing",2],["Lingerie","Bras",3],["Hair & wigs","Hair",12],["Shoes","Shoes",10]],beauty:[["Beauty","Beauty",24],["Fragrance","Beauty",29],["Nails","Beauty",31]],life:[["Viral finds","Finds",33],["Home","Finds",34],["Snacks & wellness","Finds",42]]};
+function renderCats(k){$("#cats").innerHTML=SEG[k].map(([t,c,i])=>`<button class="cat" data-list="${c}"><b class="up">${t}</b>${im(P[Math.min(i,P.length-1)].imgs[0],t)}</button>`).join("")}
 renderCats("fashion");
 
 // ---------- product list
@@ -368,12 +382,12 @@ let fidx=-1,frame=null,muted=true,feedBuilt=false;
 function buildFeed(){feed.innerHTML=order.map((p,k)=>`<section class="slide" data-k="${k}">${im(p.imgs[0],"",k>2)}<div class="tt"></div><div class="shade"></div>
   <div class="who">@${esc(p.creator)}<small>${n(p.views)} views on TikTok</small></div>
   <div class="rail"><button data-wish="${p.pid}" class="${wish.has(p.pid)?"on":""}"><span class="rb">${heart}</span>Save</button><button data-share="${p.i}"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg></span>Share</button><button data-add="${p.pid}"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>Add</button></div>
-  <button class="buy" data-open="${p.i}">${im(p.imgs[0],p.name,k>2)}<div><b>${esc(p.name)}</b><small>${esc(p.shop)} · ${p.min?$$(p.min):"TikTok Shop"}</small></div><span class="go up">Shop</span></button></section>`).join("");
+  <button class="buy" data-open="${p.i}">${im(p.imgs[0],p.name,k>2)}<div><b>${esc(p.name)}</b><small>${esc(p.shop)} · ${p.min?$$(sp(p)):"Sold out"}</small></div><span class="go up">Shop</span></button></section>`).join("");
   feed.querySelectorAll(".slide>img").forEach(x=>x.className="poster");feedBuilt=true}
 function send(type){if(frame&&frame.contentWindow)frame.contentWindow.postMessage({"x-tiktok-player":true,type},"*")}
 function activate(k){if(k===fidx)return;fidx=k;if(frame){frame.remove();frame=null}
   const s=feed.querySelector(`.slide[data-k="${k}"]`);if(!s)return;const p=order[k];
-  const f=document.createElement("iframe");f.src=PL+p.vid+params;f.allow="autoplay; encrypted-media; picture-in-picture";f.referrerPolicy="strict-origin-when-cross-origin";f.title="TikTok video by @"+p.creator;
+  const f=document.createElement("iframe");f.src=PL+p.vid+params;f.allow="autoplay; encrypted-media; picture-in-picture";f.title="TikTok video by @"+p.creator;
   s.querySelector(".tt").appendChild(f);frame=f}
 window.addEventListener("message",e=>{const m=e.data;if(!m||m["x-tiktok-player"]!==true||!frame||e.source!==frame.contentWindow)return;
   if(m.type==="onPlayerReady"){send(muted?"mute":"unMute");send("play")}
@@ -389,22 +403,31 @@ const back='<button class="bk" data-go="home" aria-label="Back"><svg viewBox="0 
 const NOTIF=[{t:"New in: the bra edit",d:"Hsia, Luckmeey and Lacsper styles trending on TikTok this week.",p:3,a:"3 hours ago",go:"Bras"},{t:"RE: your holiday look",d:"Matching sets, sculpting bodysuits and boots everyone is filming in.",p:0,a:"1 day ago",go:"Clothing"},{t:"The hair shop",d:"Lace fronts, bundles and the tools behind the viral installs.",p:12,a:"2 days ago",go:"Hair"}];
 function page(name){const v=$("#v-page");let h="";
   if(name==="notif"){const u=NOTIF.filter((_,k)=>!readN.has(k)).length;h=`<div class="page"><div class="ph">${back}<h2 class="up">Notifications<small>${u} unread</small></h2></div><div class="sec-h">New</div>${NOTIF.map((x,k)=>`<button class="nt${readN.has(k)?" read":""}" data-notif="${k}">${im(P[x.p].imgs[0])}<div><b>${esc(x.t)}</b><small>${esc(x.d)}</small><em>${x.a}</em></div><i></i></button>`).join("")}</div>`}
-  if(name==="account"){h=`<div class="page"><div class="ph"><h2 class="up">My account</h2></div><div class="welcome"><div class="face">C</div><h3 class="up">Come on in</h3><p>View orders and update your details</p><button class="blk up" data-soon="Sign in">Sign in</button><button class="blk w up" data-soon="Accounts">Join</button></div><div class="help">Need help?<span>?</span></div></div>`}
+  if(name==="account"){h=`<div class="page"><div class="ph"><h2 class="up">My account</h2></div><div class="welcome"><div class="face">C</div><h3 class="up">Come on in</h3><p>View orders and update your details</p><button class="blk up" data-soon="Sign in">Sign in</button><button class="blk w up" data-soon="Accounts">Join</button></div><div class="sec-h">Orders</div>${orders.length?orders.map(o=>`<div class="li"><div class="oi">${im((P.find(x=>x.pid===o.items[0].pid)||P[0]).imgs[0])}</div><div><b>Order ${esc(o.id)}</b><div class="meta">${new Date(o.date).toLocaleDateString()} · ${o.items.reduce((s,x)=>s+x.q,0)} items · $${o.total}</div><div class="meta">${o.test?"Test order":"Paid · preparing to ship"}</div></div></div>`).join(""):'<p class="pad">No orders yet.</p>'}<div class="sec-h">Help & policies</div><button class="row" data-go="ship">Shipping & returns</button><button class="row" data-go="terms">Terms of sale</button><button class="row" data-go="privacy">Privacy</button></div>`}
+  if(["ship","terms","privacy"].includes(name)){const T={ship:["Shipping & returns",`<h4>Shipping</h4><p>Casa ships to addresses in the United States. Orders are processed within 1–3 business days and usually arrive within 5–10 business days. Some items ship separately and may arrive in more than one package.</p><p>Shipping is free on orders of $${FREE_SHIP} or more. Orders under $${FREE_SHIP} pay a flat $${SHIP}.</p><h4>Returns</h4><p>You can return unworn items with tags attached within 30 days of delivery for a refund to your original payment method. For hygiene reasons, opened beauty products, wigs and hair that have been worn or cut, and bras with removed tags can't be returned unless they arrive damaged or wrong.</p><p>If something arrives damaged or isn't what you ordered, tell us within 7 days of delivery and we'll replace or refund it.</p><h4>Questions</h4><p>${SUPPORT?`Email ${esc(SUPPORT)}`:"Reply to your PayPal receipt"} with your order number.</p>`],terms:["Terms of sale",`<p>Casa is an online store selling fashion, beauty and lifestyle products. When you place an order, you agree to pay the total shown at checkout, including shipping. Payments are processed by PayPal; Casa never sees or stores your card details.</p><p>Prices are in US dollars and may change. We try to show every product accurately, but colors and sizing can vary slightly. If an item becomes unavailable after you order, we'll let you know and refund it in full.</p><p>Returns and refunds follow our Shipping & returns policy. These terms are governed by the laws of the State of Texas.</p>`],privacy:["Privacy",`<p>Casa doesn't require an account. Your bag and saved items are stored only on your device.</p><p>When you check out, PayPal shares your name, email and shipping address with us so we can deliver your order and contact you about it. We use this information only to fulfill and support your order, and we don't sell it.</p><p>Videos in the For You feed are played through TikTok's official embedded player, which is subject to TikTok's privacy policy.</p><p>To ask us to delete your order information, ${SUPPORT?`email ${esc(SUPPORT)}`:"reply to your PayPal receipt"}.</p>`]}[name];h=`<div class="page"><div class="ph"><button class="bk" data-go="account" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 class="up">${T[0]}</h2></div><div class="legal">${T[1]}</div></div>`}
+  if(name==="done"){const o=orders[0];h=`<div class="page"><div class="empty"><div class="ok">✓</div><h3 class="up">Thank you${o&&o.name?", "+esc(o.name):""}!</h3><p>Order <b>${o?esc(o.id):""}</b> is confirmed. We've emailed your receipt and will let you know when it ships.</p><button class="blk up" data-go="feed" style="margin:20px auto 0">Keep shopping</button><button class="blk w up" data-go="account" style="margin:10px auto 0">View orders</button></div></div>`}
   if(name==="wish"){const it=P.filter(p=>wish.has(p.pid));h=`<div class="page"><div class="ph"><h2 class="up">Saved items<small>${it.length} item${it.length===1?"":"s"}</small></h2></div>${it.length?it.map(p=>`<div class="li"><button data-open="${p.i}">${im(p.imgs[0],p.name)}</button><div><b>${esc(p.name)}</b><div class="meta">${esc(p.shop)}</div><div class="pz">${price(p)}</div><div class="qty"><button class="btn" style="width:auto;height:40px;padding:0 16px;font-size:14px" data-add="${p.pid}">Move to bag</button><button class="rm" data-wish="${p.pid}">Remove</button></div></div></div>`).join(""):`<div class="empty"><h3 class="up">You have no saved items</h3><p>Tap the heart on anything to save it for later.</p><button class="blk up" data-go="feed" style="margin:20px auto 0">Shop the videos</button></div>`}</div>`}
-  if(name==="bag"){const it=bag.map(b=>({...b,p:P.find(x=>x.pid===b.pid)})).filter(b=>b.p);const tot=it.reduce((s,b)=>s+b.p.min*b.q,0);
-    h=`<div class="page"><div class="ph"><h2 class="up">My bag<small>${it.reduce((s,b)=>s+b.q,0)} items</small></h2></div>${it.length?it.map((b,k)=>`<div class="li"><button data-open="${b.p.i}">${im(b.p.imgs[0],b.p.name)}</button><div><b>${esc(b.p.name)}</b><div class="meta">${esc(b.p.shop)} · ${b.p.min?(b.p.max>b.p.min?"from ":"")+$$(b.p.min):"price on TikTok"}</div><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Less">−</button><span>${b.q}</span><button data-q="${k}" data-d="1" aria-label="More">+</button><button class="rm" data-rm="${k}">Remove</button></div></div></div>`).join("")+`<div class="tot"><div class="r"><span>Subtotal</span><span>${$$(tot)}</span></div><p>Lowest listed price per item. Size, color and shipping are chosen at checkout.</p><button class="btn up" data-checkout>Checkout</button></div>`:`<div class="empty"><h3 class="up">Your bag is empty</h3><p>Items you add to your bag will show up here.</p><button class="blk up" data-go="feed" style="margin:20px auto 0">Shop the videos</button></div>`}</div>`}
+  if(name==="bag"){const {it,sub,ship,tot}=totals();const left=FREE_SHIP*100-sub;
+    h=`<div class="page"><div class="ph"><h2 class="up">My bag<small>${(c=>c+" item"+(c===1?"":"s"))(it.reduce((s,b)=>s+b.q,0))}</small></h2></div>${it.length?`${left>0?`<div class="fsb">Add <b>$${m2(left)}</b> more for free shipping</div>`:`<div class="fsb on">You've got <b>free shipping</b></div>`}`+bag.map((b,k)=>{const p=P.find(x=>x.pid===b.pid);if(!p||!p.min)return"";return `<div class="li"><button data-open="${p.i}">${im(p.imgs[0],p.name)}</button><div><b>${esc(p.name)}</b><div class="meta">${b.size?`Size ${esc(b.size)} · `:""}${$$(sp(p))}</div><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Less">−</button><span>${b.q}</span><button data-q="${k}" data-d="1" aria-label="More">+</button><button class="rm" data-rm="${k}">Remove</button></div></div></div>`}).join("")+`<div class="tot"><div class="r s"><span>Subtotal</span><span>$${m2(sub)}</span></div><div class="r s"><span>Shipping</span><span>${ship?"$"+m2(ship):"Free"}</span></div><div class="r"><span>Total</span><span>$${m2(tot)}</span></div>${PP_CLIENT==="test"?'<p class="testm">Test mode: payments are simulated, no real money moves.</p>':""}<div id="pp"><p class="note">Loading secure checkout…</p></div><p>Pay with PayPal, Venmo, Pay Later or card. By placing your order you agree to our <button class="lk" data-go="terms">Terms</button> and <button class="lk" data-go="ship">Shipping & returns</button>.</p></div>`:`<div class="empty"><h3 class="up">Your bag is empty</h3><p>Items you add to your bag will show up here.</p><button class="blk up" data-go="feed" style="margin:20px auto 0">Shop the videos</button></div>`}</div>`}
   if(name==="search"){h=`<div class="page" style="background:#fff"><div class="sin"><input id="q" type="search" placeholder="Search Casa" aria-label="Search"><button data-go="home">Cancel</button></div><div id="sres"></div></div>`}
-  v.innerHTML=h;show("v-page");
+  v.innerHTML=h;show("v-page");if(name==="bag"&&totals().it.length)renderPP();
   if(name==="search"){const run=()=>{const q=$("#q").value.trim().toLowerCase();const r=q?P.filter(p=>(p.name+" "+p.shop+" "+p.cat).toLowerCase().includes(q)):byViews.slice(0,8);$("#sres").innerHTML=(q?"":'<div class="sec-h">Trending searches</div>')+r.map(p=>`<button class="li" style="width:100%;text-align:left" data-open="${p.i}">${im(p.imgs[0],p.name)}<div><b>${esc(p.name)}</b><div class="meta">${esc(p.shop)}</div><div class="pz">${price(p)}</div></div></button>`).join("")||'<div class="empty">No matches.</div>'};$("#q").addEventListener("input",run);run();setTimeout(()=>$("#q").focus(),100)}}
+
+// ---------- PayPal checkout
+let ppP=null;function loadPP(){return ppP||(ppP=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=`https://www.paypal.com/sdk/js?client-id=${PP_CLIENT}&currency=USD&intent=capture&enable-funding=venmo,paylater`;sc.onload=ok;sc.onerror=()=>{ppP=null;no()};document.head.appendChild(sc)}))}
+function renderPP(){loadPP().then(()=>{const el=$("#pp");if(!el)return;el.innerHTML="";paypal.Buttons({style:{layout:"vertical",color:"black",shape:"rect",label:"checkout",height:50},
+  createOrder:(d,a)=>{const {it,sub,ship,tot}=totals();return a.order.create({intent:"CAPTURE",purchase_units:[{description:"Casa order",amount:{currency_code:"USD",value:m2(tot),breakdown:{item_total:{currency_code:"USD",value:m2(sub)},shipping:{currency_code:"USD",value:m2(ship)}}},items:it.map(b=>({name:b.p.name.slice(0,127),sku:b.pid,description:(b.size?"Size "+b.size:"One size").slice(0,127),quantity:String(b.q),unit_amount:{currency_code:"USD",value:m2(cents(sp(b.p)))},category:"PHYSICAL_GOODS"}))}],application_context:{brand_name:"Casa",shipping_preference:"GET_FROM_FILE",user_action:"PAY_NOW"}})},
+  onApprove:(d,a)=>a.order.capture().then(o=>{const {it,tot}=totals();orders.unshift({id:o.id,date:Date.now(),total:m2(tot),test:PP_CLIENT==="test",name:(o.payer&&o.payer.name&&o.payer.name.given_name)||"",items:it.map(b=>({pid:b.pid,q:b.q,size:b.size||""}))});ls.set("casa3-orders",orders);bag=[];save();page("done")}),
+  onCancel:()=>toast("Checkout canceled"),onError:()=>toast("Payment didn't go through. Try again.")}).render("#pp")}).catch(()=>{const el=$("#pp");if(el)el.innerHTML='<p class="note">Checkout couldn\'t load. Check your connection and try again.</p>'})}
 
 // ---------- product sheet
 function openP(i){const p=P[i];$("#sheet").innerHTML=`<div class="grab"></div><button class="sx" data-close aria-label="Close">✕</button><div class="gal">${p.imgs.map((s,k)=>im(s,p.name,k>0)).join("")}</div>
   <div class="sb"><div class="shop">${esc(p.shop)}</div><h3>${esc(p.name)}</h3><p class="bp pz">${price(p)}</p>
   <div class="chips"><span>★ ${p.rating} · ${n(p.reviews)} reviews</span><span>${n(p.sold)} sold</span><span>${n(p.views)} TikTok views</span></div>
-  <button class="btn up" data-add="${p.pid}">Add to bag</button>
-  <a class="btn o up" href="${shopUrl(p)}" target="_blank" rel="noopener">Buy now on TikTok Shop</a>
+  ${SIZES[p.cat]?`<div class="szh"><b class="up">Size</b><button data-go="ship">Shipping & returns</button></div><div class="sz">${SIZES[p.cat].map(z=>`<button data-size="${z}">${z}</button>`).join("")}</div>`:""}
+  ${p.min?`<button class="btn up" data-add="${p.pid}" data-sheet="1">Add to bag</button><button class="btn o up" data-add="${p.pid}" data-sheet="1" data-buynow="1">Buy now</button>`:`<button class="btn up" disabled style="opacity:.4">Sold out</button>`}
   <button class="btn t" data-feed="${p.i}">Watch it on the For You feed</button>
-  <p class="note">Sold by ${esc(p.shop)} on TikTok Shop. Featured by @${esc(p.creator)}.</p></div>`;
+  <p class="note">Ships from Casa · Free US shipping over $${FREE_SHIP} · 30-day returns. Featured by @${esc(p.creator)}.</p></div>`;pickSize=null;
   $("#sheet").classList.add("on");$("#scrim").classList.add("on");$("#sheet").scrollTop=0}
 const closeSheet=()=>{$("#sheet").classList.remove("on");$("#scrim").classList.remove("on")};
 
@@ -416,20 +439,25 @@ function go(where){closeSheet();if(where!=="feed")closeFeed();
   setNav(where);$("#top").style.display=["home","feed","trending"].includes(where)?"":"none"}
 function counts(){$("#bagN").textContent=bag.reduce((s,b)=>s+b.q,0)||"";$("#nbadge").textContent=NOTIF.filter((_,k)=>!readN.has(k)).length||""}
 function save(){ls.set("casa3-bag",bag);ls.set("casa3-wish",[...wish]);counts()}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-open],[data-feed],[data-list],[data-seg],[data-wish],[data-add],[data-q],[data-rm],[data-notif],[data-share],[data-soon],[data-checkout],[data-close]");if(!t)return;const d=t.dataset;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-open],[data-feed],[data-list],[data-seg],[data-wish],[data-add],[data-q],[data-rm],[data-notif],[data-share],[data-soon],[data-checkout],[data-close],[data-size]");if(!t)return;const d=t.dataset;
   if(d.go)go(d.go);
   else if(d.open){openP(+d.open)}
   else if(d.feed){closeSheet();go("feed");openFeed(+d.feed)}
   else if(d.list){listCat=d.list;closeFeed();show("v-list");renderList();setNav("trending");$("#top").style.display=""}
   else if(d.seg){document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b===t));renderCats(d.seg)}
   else if(d.wish){const id=d.wish;wish.has(id)?wish.delete(id):wish.add(id);save();t.classList.toggle("on",wish.has(id));toast(wish.has(id)?"Saved":"Removed from saved");if($("#v-page").classList.contains("on")&&!t.classList.contains("hrt"))page("wish")}
-  else if(d.add){const f=bag.find(b=>b.pid===d.add);f?f.q++:bag.push({pid:d.add,q:1});save();toast("Added to bag")}
+  else if(d.size){pickSize=d.size;document.querySelectorAll(".sz button").forEach(b=>b.classList.toggle("on",b===t))}
+  else if(d.add){const p=P.find(x=>x.pid===d.add);if(!p||!p.min){toast("Sold out");return}
+    if(SIZES[p.cat]&&!d.sheet){openP(p.i);toast("Pick your size");return}
+    if(SIZES[p.cat]&&!pickSize){toast("Pick a size first");const z=$(".sz");if(z){z.classList.add("need");setTimeout(()=>z.classList.remove("need"),800)}return}
+    const size=SIZES[p.cat]?pickSize:"";const f=bag.find(b=>b.pid===d.add&&(b.size||"")===size);f?f.q++:bag.push({pid:d.add,q:1,size});save();
+    if(d.buynow){go("bag")}else toast("Added to bag")}
   else if(d.q){const b=bag[+d.q];b.q+=+d.d;if(b.q<1)bag.splice(+d.q,1);save();page("bag")}
   else if(d.rm){bag.splice(+d.rm,1);save();page("bag")}
   else if(d.notif){readN.add(+d.notif);ls.set("casa3-read",[...readN]);counts();const x=NOTIF[+d.notif];listCat=x.go;show("v-list");renderList();setNav("trending");$("#top").style.display=""}
   else if(d.share){const p=P[+d.share];const u=vidUrl(p);(navigator.share?navigator.share({title:p.name,url:u}):navigator.clipboard.writeText(u).then(()=>toast("Link copied"))).catch(()=>{})}
   else if(d.soon){toast(d.soon+" is coming soon")}
-  else if("checkout" in d){toast("PayPal checkout is coming soon")}
+  else if("checkout" in d){go("bag")}
   else if("close" in d)closeSheet()});
 $("#scrim").onclick=closeSheet;$("#openSearch").onclick=()=>go("search");$("#openNotif").onclick=()=>go("notif");
 window.addEventListener("scroll",()=>$("#top").classList.toggle("solid",scrollY>60&&!feed.classList.contains("on")),{passive:true});

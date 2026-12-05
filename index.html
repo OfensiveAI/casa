@@ -337,7 +337,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let wish=new Set(ls.get("casa3-wish",[])),bag=ls.get("casa3-bag",[]),readN=new Set(ls.get("casa3-read",[]));
 const n=x=>x>=1e6?(x/1e6).toFixed(x>=1e7?0:1).replace(/\.0$/,"")+"M":x>=1e3?(x/1e3).toFixed(x>=1e4?0:1).replace(/\.0$/,"")+"K":String(x);
 const $$=x=>"$"+x.toFixed(2);
-const MK=1.25,FREE_SHIP=50,SHIP=5.99,PP_CLIENT="test",SUPPORT="";
+const MK=1.25,FREE_SHIP=50,SHIP=5.99,PP_CLIENT="BAArsXqMiG3p0ReQbZVT7Zftz7Zrrd5aKFidYSx614r4gZIGIi_TXBsakLywt2tXuBzwZCvwFhEXbfezQo",SUPPORT="";
 const cp=x=>x?Math.ceil(x*MK)-0.01:0;const sp=p=>cp(p.min);
 const price=p=>p.min?`${$$(sp(p))}${p.list>p.min?`<s>${$$(cp(p.list))}</s><em>-${Math.round((1-p.min/p.list)*100)}%</em>`:""}`:"Sold out";
 const SIZES={Clothing:["XS","S","M","L","XL","2XL","3XL"],Bras:["S","M","L","XL","2XL","3XL"],Shoes:["5","6","7","8","9","10","11"]};
